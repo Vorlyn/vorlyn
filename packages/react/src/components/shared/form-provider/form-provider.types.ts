@@ -7,6 +7,7 @@ import type {
 
 export interface FormProviderProps<T extends FieldValues> {
   id?: string;
+  loading?: boolean;
   onSubmit: (data: T) => void | Promise<void>;
   defaultValues?: Record<string, unknown>;
   schema?: T;
