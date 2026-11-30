@@ -11,8 +11,8 @@ import {
 import type { DialogProps } from "./dialog.types";
 import { cn } from "@vorlyn/utils";
 import { Button } from "../button";
-import { FormIdContext } from "@/lib/form-id-context";
-import { useId } from "react";
+import { FormActionsContext } from "@/lib/form-actions-context";
+import { useId, useMemo, useState } from "react";
 
 export const Dialog = ({
   trigger,
@@ -32,9 +32,11 @@ export const Dialog = ({
 }: DialogProps) => {
   const hasFooter = cancel !== undefined || confirm !== undefined;
   const formId = useId();
+  const [isSubmitting, setSubmitting] = useState<boolean>(false);
+  const actionsValue = useMemo(() => ({ formId, setSubmitting }), [formId]);
   return (
     <DefaultDialog open={open} onOpenChange={onOpenChange}>
-      <FormIdContext value={formId}>
+      <FormActionsContext value={actionsValue}>
         {trigger && <DialogTrigger render={trigger} />}
         <DialogContent
           className={cn(
@@ -62,6 +64,7 @@ export const Dialog = ({
                     {...cancel}
                     label={cancel?.label ?? "Cancel"}
                     variant="outline"
+                    disabled={cancel?.disabled ?? isSubmitting}
                   />
                 }
               />
@@ -71,12 +74,13 @@ export const Dialog = ({
                   type="submit"
                   form={formId}
                   {...confirm}
+                  isLoading={confirm?.isLoading ?? isSubmitting}
                 />
               )}
             </DialogFooter>
           )}
         </DialogContent>
-      </FormIdContext>
+      </FormActionsContext>
     </DefaultDialog>
   );
 };

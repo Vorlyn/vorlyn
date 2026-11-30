@@ -469,7 +469,7 @@ export const registryConfig: RegistryConfigItem[] = [
     name: "dialog",
     type: "registry:ui",
     dependencies: ["@base-ui/react", "@vorlyn/utils", "lucide-react"],
-    registryDependencies: ["button", "form-id-context"],
+    registryDependencies: ["button", "form-actions-context"],
     files: [
       {
         sourcePath: "../../react/src/components/ui/dialog.tsx",
@@ -762,7 +762,7 @@ export const registryConfig: RegistryConfigItem[] = [
     name: "form-provider",
     type: "registry:ui",
     dependencies: ["react-hook-form", "@vorlyn/utils"],
-    registryDependencies: ["field", "label", "form-id-context"],
+    registryDependencies: ["field", "label", "form-actions-context"],
     files: [
       {
         sourcePath:
@@ -1408,14 +1408,14 @@ export const registryConfig: RegistryConfigItem[] = [
     ],
   },
   {
-    name: "form-id-context",
+    name: "form-actions-context",
     type: "registry:ui",
     dependencies: [],
     registryDependencies: [],
     files: [
       {
-        sourcePath: "../../react/src/lib/form-id-context.ts",
-        targetPath: "lib/form-id-context.ts",
+        sourcePath: "../../react/src/lib/form-actions-context.ts",
+        targetPath: "lib/form-actions-context.ts",
       },
     ],
   },
