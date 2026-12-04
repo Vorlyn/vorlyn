@@ -1,13 +1,37 @@
 ---
-title: Hello World
-description: Your first document
+title: Introduction
+description: What Vorlyn is, and what it is not.
 ---
 
-Welcome to the docs! You can start writing documents in `/content/docs`.
+Vorlyn is an open-source set of React components, hooks and an API layer that you copy into your own project with a CLI. You own the code after you add it, and you can edit every file.
 
-## What is Next?
+## What you get
+
+- **Components** built on [Base UI](https://base-ui.com) and styled with Tailwind CSS v4, including Vorlyn wrappers and components taken directly from shadcn/ui.
+- **Hooks** such as `use-debounce` and `use-is-mobile`.
+- **An API layer** with an axios instance, an API client and React Query helpers.
+- **A theme file** with the CSS variables the components expect.
+- **Wiring between pieces**, for example a `Dialog` whose confirm button submits the `FormProvider` inside it.
+
+## How it works
+
+```bash
+npx vorlyn init
+npx vorlyn add button
+```
+
+`init` creates a `vorlyn.json` file. `add` copies the component and the Vorlyn items it depends on into your project, rewrites the import alias, and installs the npm packages it needs after asking you.
+
+## What Vorlyn is not
+
+- It is not a component package you import from `node_modules`.
+- It does not edit your configuration files. If an alias or a CSS import is missing, it tells you what to add.
+- It is not 1.0 yet. Props and registry items can change between versions, and the changelog lists breaking changes.
+
+## Status
+
+Vite projects are the primary tested environment. Other frameworks and package managers may work, but they are not verified yet.
 
 <Cards>
-  <Card title="Learn more about Next.js" href="https://nextjs.org/docs" />
-  <Card title="Learn more about Fumadocs" href="https://fumadocs.dev" />
+  <Card title="Installation" href="/docs/installation" />
 </Cards>

@@ -1,0 +1,44 @@
+---
+title: Installation
+description: Add Vorlyn to a React project.
+---
+
+## Requirements
+
+- Node.js 22 or newer
+- A React project with Tailwind CSS v4 ([Tailwind's Vite guide](https://tailwindcss.com/docs/installation/using-vite))
+- The `@/` import alias configured in both TypeScript and your bundler
+
+Vorlyn does not configure the alias for you. If you are unsure how, the [shadcn/ui Vite guide](https://ui.shadcn.com/docs/installation/vite) shows the steps.
+
+## Initialize
+
+```bash
+npx vorlyn init
+```
+
+It asks for a base directory (default `src`), an import alias (default `@/`) and whether to install the theme. It warns you if the alias is not detected, and it never edits your configuration files.
+
+## Add the theme
+
+If your project does not define theme variables such as `--muted`, `--popover` and `--ring`, install the theme:
+
+```bash
+npx vorlyn add theme
+```
+
+Then import it in your main CSS file, after the Tailwind import:
+
+```css
+@import "./vorlyn-theme.css";
+```
+
+## Add a component
+
+```bash
+npx vorlyn add button
+```
+
+<Callout type="warn">
+  Running `add` again for the same item asks before overwriting its files. Commit your changes first.
+</Callout>
