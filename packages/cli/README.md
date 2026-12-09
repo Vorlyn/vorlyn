@@ -207,7 +207,7 @@ There is currently no option to disable this check.
 - Node.js >= 22
 - Tailwind CSS v4 and the `@/` import alias (or the alias you configured) set up in your project.
 - Theme CSS variables defined in your project (see [Theme](#theme)).
-- Tested with pnpm on macOS and with bun. yarn and npm are supported in the code but not yet verified, and only a pnpm workspace has been tried.
+- Tested with pnpm, bun and npm. yarn is supported in the code but not yet verified, and only a pnpm workspace has been tried.
 - Vite projects are currently the primary tested environment.
 
 Other frameworks and bundlers may work, but they are not currently verified as part of the supported workflow.
