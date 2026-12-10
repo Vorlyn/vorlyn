@@ -1,128 +1,37 @@
 ---
-title: Installation
-description: Add Vorlyn to a React project.
+title: Introduction
+description: What Vorlyn is, and what it is not.
 ---
 
-This page takes a new Vite and React project from nothing to a working Vorlyn component. If your project already has Tailwind CSS v4 and the `@/` alias, skip to [Initialize Vorlyn](#initialize-vorlyn).
+Vorlyn is an open-source set of React components, hooks and an API layer that you copy into your own project with a CLI. You own the code after you add it, and you can edit every file.
 
-<Callout>
-  Verified with npm, Vite 8.4, Tailwind CSS 4.3 and TypeScript 7.0. Other setups may work but are not verified yet.
-</Callout>
+## What you get
 
-## Requirements
+- **Components** built on [Base UI](https://base-ui.com) and styled with Tailwind CSS v4, including Vorlyn wrappers and components taken directly from shadcn/ui.
+- **Hooks** such as `use-debounce` and `use-is-mobile`.
+- **An API layer** with an axios instance, an API client and React Query helpers.
+- **A theme file** with the CSS variables the components expect.
+- **Wiring between pieces**, for example a `Dialog` whose confirm button submits the `FormProvider` inside it.
 
-- Node.js 22 or newer
-- A React and TypeScript project created with Vite
-
-The commands below use npm. With pnpm, use `pnpm add` instead of `npm install` and `pnpm dlx` instead of `npx`. With bun, use `bun add` and `bunx`.
-
-## Set up Tailwind CSS
-
-Vorlyn components use Tailwind CSS v4 syntax, so set up Tailwind CSS v4 in your project first. Tailwind keeps its own setup guide up to date for each tool, so follow [Tailwind's installation guide for Vite](https://tailwindcss.com/docs/installation/using-vite).
-
-When you are done, your main CSS file (`src/index.css` in a new Vite project) starts with:
-
-```css
-@import "tailwindcss";
-```
-
-## Set up the `@/` alias
-
-Installed files import each other with the `@/` alias, for example `@/components/ui/button`. The alias must be configured in both TypeScript and Vite. Vorlyn does not change these files for you.
-
-In `tsconfig.app.json`, add `paths` inside the existing `compilerOptions`:
-
-```json
-{
-  "compilerOptions": {
-    "paths": {
-      "@/*": ["./src/*"]
-    }
-  }
-}
-```
-
-In `tsconfig.json`, which has no `compilerOptions` yet in a new Vite project, add one next to `files` and `references`:
-
-```json
-{
-  "files": [],
-  "references": [
-    { "path": "./tsconfig.app.json" },
-    { "path": "./tsconfig.node.json" }
-  ],
-  "compilerOptions": {
-    "paths": {
-      "@/*": ["./src/*"]
-    }
-  }
-}
-```
-
-Add the `resolve.alias` entry to the `vite.config.ts` you already have:
-
-```ts
-import { fileURLToPath } from "node:url";
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
-import tailwindcss from "@tailwindcss/vite";
-
-export default defineConfig({
-  plugins: [react(), tailwindcss()], // keep your existing plugins
-  resolve: {
-    alias: {
-      "@": fileURLToPath(new URL("./src", import.meta.url)),
-    },
-  },
-});
-```
-
-This file imports from `node:url`, which needs the Node types. New Vite projects already include `@types/node`. If yours does not, install it:
-
-```bash
-npm install -D @types/node
-```
-
-If your setup is different, Vite describes the option as [resolve.alias](https://vite.dev/config/shared-options#resolve-alias) and TypeScript describes [paths](https://www.typescriptlang.org/tsconfig/#paths).
-
-## Initialize Vorlyn
+## How it works
 
 ```bash
 npx vorlyn init
-```
-
-It asks for a base directory (default `src`), an import alias (default `@/`) and whether to install the theme. If the alias is not detected in `tsconfig.json`, it prints a warning. It never edits your configuration files.
-
-## Add the theme
-
-Components need theme variables such as `--muted`, `--popover` and `--ring`. If your project does not define them, `init` offers to install the theme.
-
-- If you accepted, the file `src/vorlyn-theme.css` already exists.
-- If you skipped it, run `npx vorlyn add theme`.
-
-Either way, import it in `src/index.css`, after the Tailwind import:
-
-```css
-@import "tailwindcss";
-@import "./vorlyn-theme.css";
-```
-
-## Add a component
-
-```bash
 npx vorlyn add button
 ```
 
-Use it:
+`init` creates a `vorlyn.json` file. `add` copies the component and the Vorlyn items it depends on into your project, rewrites the import alias, and installs the npm packages it needs after asking you.
 
-```tsx
-import { Button } from "@/components/shared/button";
+## What Vorlyn is not
 
-export default function App() {
-  return <Button label="Hello Vorlyn" />;
-}
-```
+- It is not a component package you import from `node_modules`.
+- It does not edit your configuration files. If an alias or a CSS import is missing, it tells you what to add.
+- It is not 1.0 yet. Props and registry items can change between versions, and the changelog lists breaking changes.
 
-<Callout type="warn">
-  Running `add` again for the same item asks before overwriting its files. Commit your changes first.
-</Callout>
+## Status
+
+Tested with pnpm, bun and npm. yarn is supported in the code but is not verified yet. Vite projects are the primary tested environment. Other setups may work but are not verified yet.
+
+<Cards>
+  <Card title="Installation" href="/docs/installation" />
+</Cards>
