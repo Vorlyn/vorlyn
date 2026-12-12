@@ -1458,7 +1458,7 @@ export const registryConfig: RegistryConfigItem[] = [
   {
     name: "axios-instance",
     type: "registry:config",
-    dependencies: ["axios@^1.17.0", "@vorlyn/utils"],
+    dependencies: ["axios@^1.20.0", "@vorlyn/utils"],
     registryDependencies: [],
     files: [
       {
@@ -1484,7 +1484,7 @@ export const registryConfig: RegistryConfigItem[] = [
   {
     name: "api-client",
     type: "registry:config",
-    dependencies: ["axios@^1.17.0"],
+    dependencies: ["axios@^1.20.0"],
     registryDependencies: ["axios-instance"],
     files: [
       {
@@ -1500,7 +1500,7 @@ export const registryConfig: RegistryConfigItem[] = [
   {
     name: "react-query",
     type: "registry:hook",
-    dependencies: ["@tanstack/react-query@^5.102.0", "axios@^1.17.0"],
+    dependencies: ["@tanstack/react-query@^5.102.0", "axios@^1.20.0"],
     registryDependencies: ["api-client"],
     files: [
       {
