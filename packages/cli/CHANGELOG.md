@@ -1,5 +1,11 @@
 # vorlyn
 
+## 0.10.2
+
+### Patch Changes
+
+- c5fd49d: Raise axios floor to ^1.20.0 for registry items that install it
+
 ## 0.10.1
 
 ### Patch Changes
