@@ -6,3 +6,7 @@ allowBuilds:
 overrides:
   "@types/react": 19.2.18
   "@types/react-dom": 19.2.4
+  "cross-spawn@<7.1.2": ^7.1.2
+  "fast-uri@<3.1.9": ^3.1.9
+  "proxy-addr@<2.0.8": ^2.0.8
+  "follow-redirects@<1.16.2": ^1.16.2
