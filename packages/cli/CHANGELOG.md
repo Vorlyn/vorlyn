@@ -1,5 +1,11 @@
 # vorlyn
 
+## 0.10.4
+
+### Patch Changes
+
+- 84666f9: Show the configured alias and base directory in the `init` alias warning, instead of always showing `@` and `./src`.
+
 ## 0.10.3
 
 ### Patch Changes
