@@ -1,4 +1,4 @@
 {
   "title": "Docs",
-  "page": ["index", "installation"]
+  "pages": ["index", "installation", "cli"]
 }
