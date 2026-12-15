@@ -7,7 +7,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import React, { useId } from "react";
+import type React from "react";
+import { useId } from "react";
 import { Field, FieldError } from "@/components/ui/field";
 import { FieldLabel } from "../label/field-label";
 import { ChevronDown, X } from "lucide-react";

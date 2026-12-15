@@ -1,4 +1,4 @@
-import * as React from "react"
+import type * as React from "react"
 
 import { cn } from "@vorlyn/utils"
 import { Button } from "@/components/ui/button"
