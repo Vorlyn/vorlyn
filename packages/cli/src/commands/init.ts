@@ -80,15 +80,17 @@ export async function initCommand(cwd: string = process.cwd()): Promise<void> {
   saveConfig(projectRoot, config);
   const isConfigured = detectAliasConfigured(projectRoot, config.alias);
   if (!isConfigured) {
+    const aliasKey = config.alias.replace(/\/$/, "");
+    const targetDir = config.baseDir ? `./${config.baseDir}` : ".";
     console.log(
       `\n⚠️  Could not confirm "${config.alias}*" is configured for module resolution.`,
     );
     console.log(`   Make sure it's set up in BOTH:`);
     console.log(`   1. tsconfig.json (for TypeScript):`);
-    console.log(`      "paths": { "${config.alias}*": ["./src/*"] }`);
+    console.log(`      "paths": { "${config.alias}*": ["${targetDir}/*"] }`);
     console.log(`   2. vite.config.ts (for the bundler, if using Vite):`);
     console.log(
-      `      resolve: { alias: { "@": path.resolve(__dirname, "./src") } }`,
+      `      resolve: { alias: { "${aliasKey}": path.resolve(__dirname, "${targetDir}") } }`,
     );
   }
 
