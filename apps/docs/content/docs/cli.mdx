@@ -1,0 +1,148 @@
+---
+title: CLI
+description: Commands, options and behavior of the vorlyn CLI.
+---
+
+The `vorlyn` CLI copies registry items into your project as source files. It has two commands: `init` and `add`.
+
+## Running the CLI
+
+Run it without installing it:
+
+```bash
+npx vorlyn init
+```
+
+`pnpm dlx vorlyn ...` and `bunx vorlyn ...` work the same way.
+
+You can also install it globally:
+
+```bash
+npm install -g vorlyn
+```
+
+Then run `vorlyn init` and `vorlyn add` directly.
+
+The CLI also accepts `--help` and `--version`:
+
+```bash
+npx vorlyn --help
+npx vorlyn add --help
+npx vorlyn --version
+```
+
+## init
+
+```bash
+npx vorlyn init
+```
+
+`init` creates a `vorlyn.json` file. Run it from anywhere inside your project. It uses the nearest folder above the current one that has a `package.json`. If there is none, it stops with an error.
+
+It asks two questions:
+
+| Prompt | Default | Saved as |
+| --- | --- | --- |
+| Which folder should components be installed in? | `src` | `baseDir` |
+| What import alias would you like to use? | `@/` | `alias` |
+
+Leave the folder blank to install into the project root.
+
+After saving `vorlyn.json`, `init` does the following:
+
+- **Checks the alias.** It looks for the alias in `tsconfig.json` (and the files it references) or `jsconfig.json`. For Vite projects it also checks `vite.config.ts` or `vite.config.js`. If it cannot confirm the alias, it prints a warning with the lines to add. It does not edit these files.
+- **Offers the theme.** It looks for theme variables in `src/index.css`, `src/App.css`, `src/app/globals.css`, `app/globals.css` and `styles/globals.css`:
+  - If it finds them, it skips the theme step.
+  - If it finds a CSS file without them, it asks whether to add the theme. The default is yes.
+  - If it finds none of these files, it still asks, but the default is no.
+- **Checks Tailwind CSS.** If Tailwind CSS is missing from your `package.json`, or its version is below 4, it prints a warning. `add` runs the same check.
+
+To add the theme later, run `npx vorlyn add theme`. See [Installation](/docs/installation#add-the-theme) for how to import it.
+
+## add
+
+```bash
+npx vorlyn add <items...>
+```
+
+Add one item or several at once:
+
+```bash
+npx vorlyn add button
+npx vorlyn add button badge avatar
+npx vorlyn add use-debounce
+```
+
+`add` needs a `vorlyn.json`. It looks for one in the current folder and its parent folders, so you can run it from a subfolder. If it finds none, it stops and asks you to run `init` first.
+
+### Registry dependencies
+
+An item can depend on other Vorlyn items. `add` installs those too. For example, `npx vorlyn add button` installs `button`, `icon`, `image` and `spinner`. The output lists every item before any file is written.
+
+### Files
+
+Files are written under `baseDir`. If `alias` is not `@/`, imports that start with `@/` are rewritten to use your alias.
+
+If some files already exist, `add` lists them and asks before overwriting. The default is no. If you answer no, only those files are skipped, and the other new files are still written.
+
+<Callout type="warn">
+  Overwriting replaces your edits in those files. Commit your changes first, then review the diff.
+</Callout>
+
+### npm packages
+
+After writing files, `add` checks which npm packages the items need:
+
+- Packages already in your `package.json` are skipped.
+- For the rest, it asks once before installing them. The default is yes.
+- It picks the package manager from the nearest lockfile: `pnpm-lock.yaml`, `yarn.lock` or `bun.lock`. Otherwise it uses npm.
+- In a pnpm workspace root, it installs with `pnpm add -w`.
+
+If you skip the install, or a package fails to install, `add` prints the exact command to run yourself. A failure is often caused by something already in your project, such as a peer dependency conflict (`ERESOLVE`). The CLI never adds flags such as `--legacy-peer-deps` on its own.
+
+### Next steps
+
+Some items need a step from you after they are installed. `add` prints these under **Next steps** at the end of its output:
+
+| Item | What to do |
+| --- | --- |
+| `theme` | Import `vorlyn-theme.css` in your main CSS, after `@import "tailwindcss"`. |
+| `axios-instance` | Edit `config/api-config.ts` to match your backend. |
+| `react-query` | Wrap your app with `QueryClientProvider` and call `registerAuthSync()` once. |
+
+## vorlyn.json
+
+```json title="vorlyn.json"
+{
+  "baseDir": "src",
+  "alias": "@/"
+}
+```
+
+| Key | Default | Description |
+| --- | --- | --- |
+| `baseDir` | `src` | Folder where files are written, relative to the project root. |
+| `alias` | `@/` | Import alias used inside installed files. |
+
+You can edit this file by hand. The alias must also be set up in TypeScript and your bundler. See [Set up the `@/` alias](/docs/installation#set-up-the--alias).
+
+## Update check
+
+Before each command, the CLI checks npm for a newer version of `vorlyn`, at most once every 24 hours. If one exists, it prints the upgrade command. The check has a one-second timeout, never blocks the command, and stores the time of the last check in `~/.vorlyn/`. It cannot be turned off yet.
+
+## Errors
+
+| Message | Fix |
+| --- | --- |
+| No package.json found in this folder or any parent folder. | Run `init` inside your project. |
+| No vorlyn.json found in this folder or any parent folder. | Run `npx vorlyn init` in your project root. |
+| Component "name" was not found in the Vorlyn registry. | Check the item name. |
+
+## Using it with shadcn/ui
+
+Vorlyn components use Base UI, while shadcn/ui components use Radix. Some files share the same path, such as `components/ui/button.tsx`. Running `shadcn add` in the same folder can overwrite Vorlyn files. To use both, give one of them a different base directory.
+
+## Known limitations
+
+- Installed files are checked by your project's TypeScript and ESLint settings, which may be stricter than Vorlyn's. For example, the default Vite ESLint setup reports `react-refresh/only-export-components` for `button`.
+- Icons come from `lucide-react`. Using another icon library means editing the installed files.
