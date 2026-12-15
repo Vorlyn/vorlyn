@@ -1,5 +1,11 @@
 # vorlyn
 
+## 0.10.3
+
+### Patch Changes
+
+- cbfe474: Use type-only React imports in registry components
+
 ## 0.10.2
 
 ### Patch Changes
