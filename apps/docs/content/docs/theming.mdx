@@ -1,0 +1,150 @@
+---
+title: Theming
+description: The Vorlyn theme file, its tokens, dark mode and how to change them.
+---
+
+Vorlyn components get their colors and radius from CSS variables. The `theme` item gives you a file that defines them: `vorlyn-theme.css`. Like every other item, it is copied into your project, so you own it and can edit it.
+
+## Add the theme
+
+`npx vorlyn init` offers to add the theme. If you skipped it, run:
+
+```bash
+npx vorlyn add theme
+```
+
+This writes `vorlyn-theme.css` into your base directory (`src/vorlyn-theme.css` by default) and installs `tw-animate-css`.
+
+Import it in your main CSS file, after the Tailwind import. See [Add the theme](/docs/installation#add-the-theme) on the Installation page.
+
+```css title="src/index.css"
+@import "tailwindcss";
+@import "./vorlyn-theme.css";
+```
+
+## What the file contains
+
+- An import of `tw-animate-css`.
+- A `dark` variant that applies inside an element with the `.dark` class.
+- The color and radius tokens, in `:root` for light mode and in `.dark` for dark mode.
+- A `@theme inline` block that maps each token to a Tailwind color, so classes such as `bg-primary` and `text-muted-foreground` work. It also defines the radius scale and the accordion animations.
+- A `no-scrollbar` utility.
+- Base styles: every element uses `border` as its border color and `ring` at 50% as its outline color, and `body` uses `background` and `foreground`.
+
+## Tokens
+
+Each token is a CSS variable, such as `--primary`, and a Tailwind color with the same name, such as `bg-primary`. Tokens that end in `-foreground` are for text and icons placed on the matching background.
+
+### Surfaces
+
+| Token | Used for |
+| --- | --- |
+| `--background` | Page background, and the `body` background. |
+| `--foreground` | Default text color, and the `body` text color. |
+| `--card` | Card and alert backgrounds. |
+| `--card-foreground` | Text on cards and alerts. |
+| `--popover` | Floating surfaces such as popovers, menus, select and combobox lists. |
+| `--popover-foreground` | Text on popover surfaces. |
+
+### Brand and accents
+
+| Token | Used for |
+| --- | --- |
+| `--primary` | Main actions, such as the default button, and checked controls. |
+| `--primary-foreground` | Text and icons on `primary`. |
+| `--secondary` | The secondary button and badge. |
+| `--secondary-foreground` | Text on `secondary`. |
+| `--accent` | Highlighted items in menus, select and combobox lists. |
+| `--accent-foreground` | Text on `accent`. |
+
+### Muted and state
+
+| Token | Used for |
+| --- | --- |
+| `--muted` | Subtle backgrounds, such as tracks and placeholders. |
+| `--muted-foreground` | Secondary text, such as descriptions and hints. |
+| `--destructive` | Errors, invalid fields and destructive actions. There is no `--destructive-foreground` token. |
+
+### Borders, inputs and focus
+
+| Token | Used for |
+| --- | --- |
+| `--border` | Borders and separators. It is also the default border color for every element. |
+| `--input` | Borders of inputs and other form controls. |
+| `--ring` | Focus rings. It is also the default outline color for every element, at 50% opacity. |
+
+### Radius
+
+`--radius` is the base value, `0.625rem`. The rest of the scale is calculated from it:
+
+| Tailwind class | Value |
+| --- | --- |
+| `rounded-sm` | `--radius` − 4px |
+| `rounded-md` | `--radius` − 2px |
+| `rounded-lg` | `--radius` |
+| `rounded-xl` | `--radius` + 4px |
+| `rounded-2xl` | `--radius` + 8px |
+| `rounded-3xl` | `--radius` + 12px |
+| `rounded-4xl` | `--radius` + 16px |
+
+Change `--radius` to make every component rounder or sharper.
+
+### Charts
+
+| Token | Used for |
+| --- | --- |
+| `--chart-1` to `--chart-5` | A five-color palette for your own charts, for example `var(--chart-1)` in a chart config. No Vorlyn component uses them directly. |
+
+### Sidebar
+
+| Token | Used for |
+| --- | --- |
+| `--sidebar`, `--sidebar-foreground` | Sidebar background and text. |
+| `--sidebar-primary`, `--sidebar-primary-foreground` | Main actions inside a sidebar. |
+| `--sidebar-accent`, `--sidebar-accent-foreground` | Highlighted items inside a sidebar. |
+| `--sidebar-border`, `--sidebar-ring` | Sidebar borders and focus rings. |
+
+The registry has no sidebar component yet. These tokens are there for your own sidebar code.
+
+## Dark mode
+
+Dark mode is class-based. The `.dark` block overrides the tokens, and the `dark:` variant is defined as:
+
+```css
+@custom-variant dark (&:is(.dark *));
+```
+
+Add the `dark` class to the `<html>` element to switch the whole page:
+
+```ts
+document.documentElement.classList.toggle("dark");
+```
+
+Vorlyn does not include a theme provider, and it does not follow the system setting on its own. Saving the choice and reading `prefers-color-scheme` are up to you. Tailwind's [dark mode guide](https://tailwindcss.com/docs/dark-mode#with-system-theme-support) shows a small script for both.
+
+## Customizing
+
+Edit the tokens in `vorlyn-theme.css` directly. For example, to use a blue primary color in light mode:
+
+```css title="src/vorlyn-theme.css"
+:root {
+  --primary: oklch(0.55 0.2 260); /* [!code highlight] */
+  /* ... */
+}
+```
+
+The default button and every other component that uses `primary` picks up the new color. Light and dark mode are separate blocks, so change the token in `.dark` as well if you want dark mode to match.
+
+<Callout type="warn">
+  Running `npx vorlyn add theme` again asks before overwriting `vorlyn-theme.css`. The default answer is no. If you answer yes, your edits are replaced, so commit them first.
+</Callout>
+
+## Animations
+
+The theme imports [`tw-animate-css`](https://github.com/Wombosvideo/tw-animate-css), which provides the `animate-in` and `animate-out` utilities. The alert dialog, combobox, dialog, dropdown, hover card, navigation menu, popover, select and tooltip components use them for their open and close animations.
+
+The theme also defines `animate-accordion-down` and `animate-accordion-up`, which the accordion uses. They animate to the panel height that Base UI provides in `--accordion-panel-height`.
+
+## Credits
+
+The token names and color values are based on the neutral theme from [shadcn/ui](https://github.com/shadcn-ui/ui) (MIT License). See [THIRD_PARTY_NOTICES.md](https://github.com/Vorlyn/vorlyn/blob/main/THIRD_PARTY_NOTICES.md).
