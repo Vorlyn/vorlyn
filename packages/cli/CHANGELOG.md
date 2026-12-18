@@ -1,5 +1,11 @@
 # vorlyn
 
+## 0.10.5
+
+### Patch Changes
+
+- 9730d35: Fix orientation styles in separator, slider, tabs, toggle group, button group and field. The theme now defines the `data-horizontal` and `data-vertical` variants these components use, so they work without `shadcn/tailwind.css`.
+
 ## 0.10.4
 
 ### Patch Changes
