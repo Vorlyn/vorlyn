@@ -26,3 +26,35 @@ export function detectTheme(projectRoot: string): ThemeStatus {
   }
   return foundFile ? "missing" : "unknown";
 }
+
+export function hasOrientationVariants(projectRoot: string): boolean {
+  const css = CSS_CANDIDATES.map((candidate) => join(projectRoot, candidate))
+    .filter((fullPath) => existsSync(fullPath))
+    .map((fullPath) => readFileSync(fullPath, "utf-8"))
+    .join("\n")
+    .replace(/\/\*[\s\S]*?\*\//g, "");
+
+  if (
+    /@import\s+["'][^"']*(shadcn\/tailwind|vorlyn-theme)\.css["']/.test(css)
+  ) {
+    return true;
+  }
+
+  return (
+    /@custom-variant\s+data-horizontal\b/.test(css) &&
+    /@custom-variant\s+data-vertical\b/.test(css)
+  );
+}
+
+export function warnIfOrientationVariantsMissing(projectRoot: string): void {
+  if (hasOrientationVariants(projectRoot)) return;
+
+  console.log(
+    "\n⚠️  Could not find the data-horizontal and data-vertical variants in your CSS.\n" +
+      "   Some Vorlyn components, such as tabs, slider and separator, need them for\n" +
+      "   their layout. Before you add one of these, add these two lines to your main\n" +
+      "   CSS file, after the imports:\n\n" +
+      '   @custom-variant data-horizontal (&:where([data-orientation="horizontal"]));\n' +
+      '   @custom-variant data-vertical (&:where([data-orientation="vertical"]));',
+  );
+}
