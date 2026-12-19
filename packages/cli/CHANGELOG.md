@@ -1,5 +1,11 @@
 # vorlyn
 
+## 0.10.6
+
+### Patch Changes
+
+- 26e518e: Update the README: explain the orientation variants, remove the outdated item count and correct the shadcn/ui notes.
+
 ## 0.10.5
 
 ### Patch Changes
