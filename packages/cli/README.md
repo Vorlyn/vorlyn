@@ -112,7 +112,7 @@ When that happens, Vorlyn still copies the files and then prints the exact insta
 
 ## What's in the registry
 
-The registry currently has around 49 items in total (components, hooks and the API layer together).
+The registry includes components, hooks, an API layer and a theme.
 
 | Kind | Items |
 | --- | --- |
@@ -137,10 +137,12 @@ vorlyn add theme
 
 (or accept the prompt during `vorlyn init`). This installs a `vorlyn-theme.css` file (by default `src/vorlyn-theme.css`) and the `tw-animate-css` dependency. The file contains:
 
+- the `dark`, `data-horizontal` and `data-vertical` variants that components use
 - the neutral shadcn theme variables for light and dark mode (`:root`, `.dark`)
 - the `@theme inline` token mapping, including chart and sidebar tokens and the radius scale
 - the accordion animations used by the Base UI accordion
 - a `no-scrollbar` utility
+- base styles for the default border, outline, background and text colors
 
 It does **not** include `@import "tailwindcss"`, fonts or `@source` rules. Those stay yours.
 
@@ -151,6 +153,13 @@ Vorlyn does not edit your CSS. After installing the theme, add this line to your
 ```
 
 If you already use shadcn/ui and have its theme variables, you do not need this item. `vorlyn init` looks for existing theme variables in `src/index.css`, `src/App.css`, `src/app/globals.css`, `app/globals.css` and `styles/globals.css`, and skips the theme step when it finds them.
+
+There is one exception. Components such as `tabs`, `slider` and `separator` also need the `data-horizontal` and `data-vertical` variants. If your CSS does not import `shadcn/tailwind.css`, which defines them, add these two lines to your main CSS file:
+
+```css
+@custom-variant data-horizontal (&:where([data-orientation="horizontal"]));
+@custom-variant data-vertical (&:where([data-orientation="vertical"]));
+```
 
 The theme is based on the shadcn/ui neutral theme (MIT License).
 
@@ -190,7 +199,7 @@ For Vite projects, this generally means configuring the alias in both the TypeSc
 
 ## Working with shadcn/ui
 
-Vorlyn components and shadcn/ui components share a similar structure but are built on different primitives (Base UI vs Radix). Avoid installing both into the same `components/ui` folder: running `shadcn add` could overwrite Vorlyn's files. If you want to use both, give one of them a separate base directory.
+Vorlyn and shadcn/ui use some of the same file paths, such as `components/ui/button.tsx`, but the files are not always the same, and shadcn/ui components may use Radix instead of Base UI. Avoid installing both into the same `components/ui` folder: running `shadcn add` could overwrite Vorlyn's files. If you want to use both, give one of them a separate base directory.
 
 ## Updating installed files
 
