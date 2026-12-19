@@ -26,10 +26,25 @@ Import it in your main CSS file, after the Tailwind import. See [Add the theme](
 
 - An import of `tw-animate-css`.
 - A `dark` variant that applies inside an element with the `.dark` class.
+- `data-horizontal` and `data-vertical` variants, which components such as tabs, slider and separator use for their layout.
 - The color and radius tokens, in `:root` for light mode and in `.dark` for dark mode.
 - A `@theme inline` block that maps each token to a Tailwind color, so classes such as `bg-primary` and `text-muted-foreground` work. It also defines the radius scale and the accordion animations.
 - A `no-scrollbar` utility.
 - Base styles: every element uses `border` as its border color and `ring` at 50% as its outline color, and `body` uses `background` and `foreground`.
+
+### If you don't have the orientation variants
+
+Without `data-horizontal` and `data-vertical`, components such as tabs, slider and separator do not lay out correctly. Your CSS may be missing them if:
+
+- You added the theme before version 0.10.5. Updating the CLI does not change the file in your project.
+- You use your own shadcn/ui theme instead of `vorlyn-theme.css`, and your CSS does not import `shadcn/tailwind.css`, which also defines them.
+
+In either case, add these two lines to your CSS, after the imports:
+
+```css
+@custom-variant data-horizontal (&:where([data-orientation="horizontal"]));
+@custom-variant data-vertical (&:where([data-orientation="vertical"]));
+```
 
 ## Tokens
 

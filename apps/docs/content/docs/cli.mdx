@@ -140,7 +140,7 @@ Before each command, the CLI checks npm for a newer version of `vorlyn`, at most
 
 ## Using it with shadcn/ui
 
-Vorlyn components use Base UI, while shadcn/ui components use Radix. Some files share the same path, such as `components/ui/button.tsx`. Running `shadcn add` in the same folder can overwrite Vorlyn files. To use both, give one of them a different base directory.
+Vorlyn and shadcn/ui use some of the same file paths, such as `components/ui/button.tsx`, but the files are not always the same, and shadcn/ui components may use Radix instead of Base UI. Running `shadcn add` in the same folder can overwrite Vorlyn files. To use both, give one of them a different base directory.
 
 ## Known limitations
 
