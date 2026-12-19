@@ -31,7 +31,7 @@ jobs:
 
       - run: pnpm install --frozen-lockfile --ignore-scripts
 
-      - uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51
+      - uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a
         with:
           publish-script: pnpm release
           github-token: ${{ secrets.GITHUB_TOKEN }}
