@@ -1,5 +1,14 @@
 # vorlyn
 
+## 0.10.6
+
+### Patch Changes
+
+- 977fc6a: The `button` component now keeps keyboard focus while it is loading.
+- 26e518e: Update the README: explain the orientation variants, remove the outdated item count and correct the shadcn/ui notes.
+- a64cac3: `vorlyn init` now warns when your CSS has theme variables but not the `data-horizontal` and `data-vertical` variants that components such as tabs, slider and separator need, and prints the two lines to add.
+- 977fc6a: The `button` loading spinner now uses the button's text color, so it is visible on every variant. The `spinnerColor` prop is removed.
+
 ## 0.10.5
 
 ### Patch Changes
