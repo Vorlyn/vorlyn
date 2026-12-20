@@ -29,7 +29,6 @@ export interface ButtonProps extends Omit<DefaultButtonProps, "children"> {
   labelClassName?: string;
   leftIconClassName?: string;
   rightIconClassName?: string;
-  spinnerColor?: string;
   endSlot?: ReactNode;
   endSlotClassName?: string;
 }

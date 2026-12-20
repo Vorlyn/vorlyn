@@ -2,6 +2,7 @@ import { RenderIcon } from "@/components/shared/icon";
 import { Button as DefaultButton } from "../../ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import type { ButtonProps } from "./button.types";
+import { cn } from "@vorlyn/utils";
 
 export const Button = ({
   label,
@@ -14,13 +15,13 @@ export const Button = ({
   isLoading,
   size,
   ref,
-  spinnerColor = "white",
   labelClassName,
   leftIconClassName,
   rightIconClassName,
   endSlot,
   endSlotClassName,
   disabled,
+  className,
   ...rest
 }: ButtonProps) => {
   const isDisabled = Boolean(disabled) || Boolean(isLoading);
@@ -32,6 +33,11 @@ export const Button = ({
       variant={variant}
       size={size}
       disabled={isDisabled}
+      focusableWhenDisabled={isLoading}
+      className={cn(
+        "aria-busy:pointer-events-none aria-busy:opacity-50",
+        className,
+      )}
       aria-busy={isLoading}
       aria-label={ariaLabel ?? typeofLabel}
       type={rest.type ?? "button"}
@@ -44,7 +50,7 @@ export const Button = ({
           className={leftIconClassName}
         />
       )}
-      {isLoading && <Spinner color={spinnerColor} aria-hidden="true" />}
+      {isLoading && <Spinner aria-hidden="true" />}
       {isLabel && <span className={labelClassName}>{label}</span>}
       {!isLoading && rightIcon && (
         <RenderIcon
@@ -53,7 +59,9 @@ export const Button = ({
           className={rightIconClassName}
         />
       )}
-      {!isLoading && endSlot && <span className={endSlotClassName}>{endSlot}</span>}
+      {!isLoading && endSlot && (
+        <span className={endSlotClassName}>{endSlot}</span>
+      )}
     </DefaultButton>
   );
 };
