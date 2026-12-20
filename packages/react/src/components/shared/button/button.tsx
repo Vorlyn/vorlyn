@@ -14,7 +14,6 @@ export const Button = ({
   isLoading,
   size,
   ref,
-  spinnerColor = "white",
   labelClassName,
   leftIconClassName,
   rightIconClassName,
@@ -44,7 +43,7 @@ export const Button = ({
           className={leftIconClassName}
         />
       )}
-      {isLoading && <Spinner color={spinnerColor} aria-hidden="true" />}
+      {isLoading && <Spinner aria-hidden="true" />}
       {isLabel && <span className={labelClassName}>{label}</span>}
       {!isLoading && rightIcon && (
         <RenderIcon
