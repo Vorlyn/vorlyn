@@ -7,7 +7,10 @@ import {
 } from "../config.js";
 import { warnIfTailwindUnsupported } from "../utils/tailwind.js";
 import { findPackageJsonDir } from "../utils/package-json.js";
-import { detectTheme } from "../utils/theme.js";
+import {
+  detectTheme,
+  warnIfOrientationVariantsMissing,
+} from "../utils/theme.js";
 import { installComponent } from "../registry/installer.js";
 import { resolveComponents } from "../registry/resolver.js";
 
@@ -18,6 +21,7 @@ async function offerTheme(projectRoot: string): Promise<void> {
     console.log(
       "\nTheme variables already found in your CSS, skipping the Vorlyn theme.",
     );
+    warnIfOrientationVariantsMissing(projectRoot);
     return;
   }
 
