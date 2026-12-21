@@ -3,6 +3,7 @@ import { Button as DefaultButton } from "../../ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import type { ButtonProps } from "./button.types";
 import { cn } from "@vorlyn/utils";
+import { imageIconSizes } from "./button.constants";
 
 export const Button = ({
   label,
@@ -26,7 +27,10 @@ export const Button = ({
 }: ButtonProps) => {
   const isDisabled = Boolean(disabled) || Boolean(isLoading);
   const isLabel = label != null && label !== "";
-  const typeofLabel = typeof label === "string" ? label : undefined;
+  const imageIconClassName = cn(
+    "max-w-none shrink-0 object-contain",
+    imageIconSizes[size ?? "default"],
+  );
   return (
     <DefaultButton
       ref={ref}
@@ -39,15 +43,15 @@ export const Button = ({
         className,
       )}
       aria-busy={isLoading}
-      aria-label={ariaLabel ?? typeofLabel}
+      aria-label={ariaLabel}
       type={rest.type ?? "button"}
       {...rest}
     >
       {!isLoading && leftIcon && (
         <RenderIcon
           src={leftIcon}
-          alt={leftIconAlt ?? typeofLabel}
-          className={leftIconClassName}
+          alt={leftIconAlt}
+          className={cn(imageIconClassName, leftIconClassName)}
         />
       )}
       {isLoading && <Spinner aria-hidden="true" />}
@@ -55,8 +59,8 @@ export const Button = ({
       {!isLoading && rightIcon && (
         <RenderIcon
           src={rightIcon}
-          alt={rightIconAlt ?? typeofLabel}
-          className={rightIconClassName}
+          alt={rightIconAlt}
+          className={cn(imageIconClassName, rightIconClassName)}
         />
       )}
       {!isLoading && endSlot && (

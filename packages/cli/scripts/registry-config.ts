@@ -84,6 +84,11 @@ export const registryConfig: RegistryConfigItem[] = [
         targetPath: "components/shared/button/button.types.ts",
       },
       {
+        sourcePath:
+          "../../react/src/components/shared/button/button.constants.ts",
+        targetPath: "components/shared/button/button.constants.ts",
+      },
+      {
         sourcePath: "../../react/src/components/shared/button/index.ts",
         targetPath: "components/shared/button/index.ts",
       },
