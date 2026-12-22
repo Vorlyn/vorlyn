@@ -3,7 +3,7 @@ import { Button as DefaultButton } from "../../ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import type { ButtonProps } from "./button.types";
 import { cn } from "@vorlyn/utils";
-import { imageIconSizes } from "./button.constants";
+import { iconSizes } from "./button.constants";
 
 export const Button = ({
   label,
@@ -27,10 +27,12 @@ export const Button = ({
 }: ButtonProps) => {
   const isDisabled = Boolean(disabled) || Boolean(isLoading);
   const isLabel = label != null && label !== "";
-  const imageIconClassName = cn(
-    "max-w-none shrink-0 object-contain",
-    imageIconSizes[size ?? "default"],
-  );
+  const iconSize = iconSizes[size ?? "default"];
+  const imageIconClassName = cn("max-w-none shrink-0 object-contain", iconSize);
+  const leftIconText =
+    isLoading && typeof leftIcon === "string" ? leftIconAlt : undefined;
+  const rightIconText =
+    isLoading && typeof rightIcon === "string" ? rightIconAlt : undefined;
   return (
     <DefaultButton
       ref={ref}
@@ -51,21 +53,27 @@ export const Button = ({
         <RenderIcon
           src={leftIcon}
           alt={leftIconAlt}
-          className={cn(imageIconClassName, leftIconClassName)}
+          className={cn(
+            typeof leftIcon === "string" && imageIconClassName,
+            leftIconClassName,
+          )}
         />
       )}
-      {isLoading && <Spinner aria-hidden="true" />}
+      {isLoading && <Spinner aria-hidden="true" className={iconSize} />}
+      {leftIconText && <span className="sr-only">{leftIconText}</span>}
       {isLabel && <span className={labelClassName}>{label}</span>}
       {!isLoading && rightIcon && (
         <RenderIcon
           src={rightIcon}
           alt={rightIconAlt}
-          className={cn(imageIconClassName, rightIconClassName)}
+          className={cn(
+            typeof rightIcon === "string" && imageIconClassName,
+            rightIconClassName,
+          )}
         />
       )}
-      {!isLoading && endSlot && (
-        <span className={endSlotClassName}>{endSlot}</span>
-      )}
+      {rightIconText && <span className="sr-only">{rightIconText}</span>}
+      {endSlot && <span className={endSlotClassName}>{endSlot}</span>}
     </DefaultButton>
   );
 };

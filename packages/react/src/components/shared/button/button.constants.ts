@@ -1,10 +1,6 @@
 import type { ButtonProps } from "./button.types";
 
-// Same sizes that ui/button gives to svg icons.
-export const imageIconSizes: Record<
-  NonNullable<ButtonProps["size"]>,
-  string
-> = {
+export const iconSizes: Record<NonNullable<ButtonProps["size"]>, string> = {
   default: "size-4",
   xs: "size-3",
   sm: "size-3.5",
