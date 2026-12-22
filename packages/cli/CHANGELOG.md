@@ -1,5 +1,12 @@
 # vorlyn
 
+## 0.10.7
+
+### Patch Changes
+
+- b70d93a: Improve the `button` and `icon` components. `RenderIcon` now applies `className` to icon elements, such as lucide icons, so `leftIconClassName` and `rightIconClassName` work with them in `button`. While loading, `endSlot` stays visible, icon alt text stays part of the accessible name, and the spinner matches the icon size of the button.
+- 2ab733d: Fix two issues in the `button` component. Icons passed as an image URL now match the size of SVG icons in every button size. The accessible name now comes from the visible content, so `endSlot` text is read by screen readers, and image icons are decorative unless you set `leftIconAlt` or `rightIconAlt`.
+
 ## 0.10.6
 
 ### Patch Changes
