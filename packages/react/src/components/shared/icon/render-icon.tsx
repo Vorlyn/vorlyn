@@ -1,3 +1,5 @@
+import { cloneElement, Fragment, isValidElement } from "react";
+import { cn } from "@vorlyn/utils";
 import { Image } from "../image";
 import type { RenderIconProps } from "./render-icon.types";
 
@@ -19,6 +21,15 @@ export const RenderIcon = ({
         className={className}
       />
     );
+  }
+  if (
+    className &&
+    isValidElement<{ className?: string }>(src) &&
+    src.type !== Fragment
+  ) {
+    return cloneElement(src, {
+      className: cn(src.props.className, className),
+    });
   }
   return <>{src}</>;
 };

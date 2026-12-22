@@ -31,7 +31,7 @@ export const registryConfig: RegistryConfigItem[] = [
   {
     name: "icon",
     type: "registry:ui",
-    dependencies: [],
+    dependencies: ["@vorlyn/utils"],
     registryDependencies: ["image"],
     files: [
       {
