@@ -26,7 +26,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "generate-registry": "tsx scripts/generate-registry.ts",
-    "prepublishOnly": "pnpm generate-registry && pnpm build"
+    "check-registry": "tsx scripts/check-registry.ts",
+    "prepublishOnly": "pnpm check-registry && pnpm generate-registry && pnpm build"
   },
   "dependencies": {
     "commander": "^12.1.0",

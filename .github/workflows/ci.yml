@@ -38,6 +38,5 @@ jobs:
       - name: Generate registry
         run: pnpm --filter vorlyn run generate-registry
 
-      # TODO: enable once the check-registry script exists.
-      # - name: Check registry
-      #   run: pnpm --filter vorlyn run check-registry
+      - name: Check registry
+        run: pnpm --filter vorlyn run check-registry
