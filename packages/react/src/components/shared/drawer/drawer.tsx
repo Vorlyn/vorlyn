@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/drawer";
 import type { DrawerProps } from "./drawer.types";
 import { cn } from "@vorlyn/utils";
-import { Button } from "../button";
+import { Button } from "@/components/shared/button";
 
 export const Drawer = ({
   open,

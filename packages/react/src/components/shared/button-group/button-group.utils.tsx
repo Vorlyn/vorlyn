@@ -1,9 +1,9 @@
 import { ButtonGroupSeparator } from "@/components/ui/button-group";
 import type { ButtonGroupItem } from "./button-group.types";
-import { Button } from "../button/button";
-import { Dropdown } from "../dropdown";
-import { Popover } from "../popover";
-import { Input } from "../input";
+import { Button } from "@/components/shared/button/button";
+import { Dropdown } from "@/components/shared/dropdown";
+import { Popover } from "@/components/shared/popover";
+import { Input } from "@/components/shared/input";
 import { Fragment, type ReactNode } from "react";
 
 export const renderItem = (item: ButtonGroupItem) => {

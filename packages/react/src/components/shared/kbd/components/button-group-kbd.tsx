@@ -1,7 +1,7 @@
 import type { ButtonGroupModeProps } from "../kbd.types";
 import { ButtonGroup } from "@/components/ui/button-group";
 import { TooltipKbd } from "./tooltip-kbd";
-import { Button } from "../../button";
+import { Button } from "@/components/shared/button";
 
 export const ButtonGroupKbd = ({
   items,

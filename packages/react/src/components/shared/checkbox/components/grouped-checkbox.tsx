@@ -8,7 +8,7 @@ import {
   FieldSet,
 } from "@/components/ui/field";
 import { Checkbox } from "@/components/ui/checkbox";
-import { FieldLabel } from "../../label/field-label";
+import { FieldLabel } from "@/components/shared/label/field-label";
 import { cn } from "@vorlyn/utils";
 
 export const GroupCheckbox = ({

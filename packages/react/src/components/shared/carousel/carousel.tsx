@@ -9,7 +9,7 @@ import {
 import type { CarouselProps } from "./carousel.types";
 import Autoplay from "embla-carousel-autoplay";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Button } from "../button";
+import { Button } from "@/components/shared/button";
 import { cn } from "@vorlyn/utils";
 
 export const Carousel = <T,>({

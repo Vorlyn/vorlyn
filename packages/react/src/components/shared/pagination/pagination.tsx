@@ -6,10 +6,10 @@ import {
   PaginationLink,
 } from "@/components/ui/pagination";
 import type { PaginationProps } from "./pagination.types";
-import { Button } from "../button";
+import { Button } from "@/components/shared/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@vorlyn/utils";
-import { Select } from "../select";
+import { Select } from "@/components/shared/select";
 import { getPagination } from "./pagination.utils";
 
 export const Pagination = <T,>(props: PaginationProps<T>) => {

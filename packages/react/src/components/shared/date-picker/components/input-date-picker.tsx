@@ -7,7 +7,7 @@ import {
   InputGroupInput,
 } from "@/components/ui/input-group";
 import { CalendarIcon } from "lucide-react";
-import { Popover } from "../../popover";
+import { Popover } from "@/components/shared/popover";
 import { Calendar } from "@/components/ui/calendar";
 import {
   formatDate,

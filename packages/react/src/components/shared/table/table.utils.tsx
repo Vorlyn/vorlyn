@@ -1,12 +1,12 @@
 import { cn } from "@vorlyn/utils";
-import { Input } from "../input";
-import { Select } from "../select";
+import { Input } from "@/components/shared/input";
+import { Select } from "@/components/shared/select";
 import type { FiltersConfig } from "./table.types";
 import type { ColumnDef, Table } from "@tanstack/react-table";
-import { Button } from "../button";
+import { Button } from "@/components/shared/button";
 import { ChevronDown } from "lucide-react";
-import { Dropdown } from "../dropdown";
-import { Checkbox } from "../checkbox";
+import { Dropdown } from "@/components/shared/dropdown";
+import { Checkbox } from "@/components/shared/checkbox";
 
 export const renderFilters = <TData,>(
   item: FiltersConfig,

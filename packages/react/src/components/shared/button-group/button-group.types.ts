@@ -1,8 +1,8 @@
 import type { ComponentProps, ReactNode } from "react";
-import type { Button } from "../button/button";
-import type { Dropdown } from "../dropdown/dropdown";
-import type { Popover } from "../popover/popover";
-import type { Input } from "../input/input";
+import type { Button } from "@/components/shared/button/button";
+import type { Dropdown } from "@/components/shared/dropdown/dropdown";
+import type { Popover } from "@/components/shared/popover/popover";
+import type { Input } from "@/components/shared/input/input";
 import type { ButtonGroup } from "@/components/ui/button-group";
 
 export type ButtonGroupItem =

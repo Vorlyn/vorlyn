@@ -3,7 +3,7 @@ import {
   ToggleGroupItem,
 } from "@/components/ui/toggle-group";
 import { Field } from "@/components/ui/field";
-import { FieldLabel } from "../label";
+import { FieldLabel } from "@/components/shared/label";
 import { cn } from "@vorlyn/utils";
 import type { ToggleGroupProps } from "./toggle-group.types";
 

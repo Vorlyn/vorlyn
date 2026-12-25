@@ -19,14 +19,14 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Button } from "../button";
+import { Button } from "@/components/shared/button";
 import { cn } from "@vorlyn/utils";
 import { useMemo, useState } from "react";
 import { getTableColumns, renderFilters } from "./table.utils";
-import { Dropdown } from "../dropdown";
+import { Dropdown } from "@/components/shared/dropdown";
 import { RenderIcon } from "@/components/shared/icon";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Pagination } from "../pagination";
+import { Pagination } from "@/components/shared/pagination";
 import type { TableProps } from "./table.types";
 
 export const Table = <TData, TValue>({

@@ -1,5 +1,5 @@
-import { Popover } from "../../popover";
-import { Button } from "../../button";
+import { Popover } from "@/components/shared/popover";
+import { Button } from "@/components/shared/button";
 import { ChevronDownIcon } from "lucide-react";
 import { Calendar } from "@/components/ui/calendar";
 import { cn } from "@vorlyn/utils";

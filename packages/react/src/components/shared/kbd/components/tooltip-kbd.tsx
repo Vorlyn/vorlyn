@@ -1,7 +1,7 @@
 import { Kbd, KbdGroup } from "@/components/ui/kbd";
 import type { TooltipModeProps } from "../kbd.types";
 import { cn } from "@vorlyn/utils";
-import { Tooltip } from "../../tooltip";
+import { Tooltip } from "@/components/shared/tooltip";
 
 export const TooltipKbd = ({
   trigger,

@@ -1,5 +1,5 @@
 import { Switch as DefaultSwitch } from "@/components/ui/switch";
-import { Label } from "../label";
+import { Label } from "@/components/shared/label";
 import { useId } from "react";
 import { cn } from "@vorlyn/utils";
 import type { SwitchProps } from "./switch.types";

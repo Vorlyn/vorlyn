@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/dialog";
 import type { DialogProps } from "./dialog.types";
 import { cn } from "@vorlyn/utils";
-import { Button } from "../button";
+import { Button } from "@/components/shared/button";
 import { FormActionsContext } from "@/lib/form-actions-context";
 import { useId, useMemo, useState } from "react";
 

@@ -1,7 +1,7 @@
 import { Field, FieldDescription, FieldError } from "@/components/ui/field";
 import { Textarea } from "@/components/ui/textarea";
 import { useId } from "react";
-import { FieldLabel } from "../label/field-label";
+import { FieldLabel } from "@/components/shared/label/field-label";
 import type { TextAreaProps } from "./textarea.types";
 
 export const TextArea = ({
