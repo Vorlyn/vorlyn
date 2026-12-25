@@ -1,10 +1,13 @@
-import { readFileSync, writeFileSync, mkdirSync } from "fs";
+import { readFileSync, writeFileSync, mkdirSync, rmSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
 import { registryConfig } from "./registry-config";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REGISTRY_OUTPUT_DIR = join(__dirname, "../registry/react");
+
+rmSync(REGISTRY_OUTPUT_DIR, { recursive: true, force: true });
+mkdirSync(REGISTRY_OUTPUT_DIR, { recursive: true });
 
 for (const component of registryConfig) {
   const files = component.files.map((file) => {
@@ -26,7 +29,6 @@ for (const component of registryConfig) {
     files,
   };
 
-  mkdirSync(REGISTRY_OUTPUT_DIR, { recursive: true });
   writeFileSync(
     join(REGISTRY_OUTPUT_DIR, `${component.name}.json`),
     JSON.stringify(output, null, 2),
