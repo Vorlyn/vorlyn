@@ -1,6 +1,6 @@
 import type { ColumnDef } from "@tanstack/react-table";
 import type { ComponentProps, ReactNode } from "react";
-import type { Pagination } from "../pagination";
+import type { Pagination } from "@/components/shared/pagination";
 
 export type FiltersConfig =
   | { type: "search"; key: string; placeholder?: string }

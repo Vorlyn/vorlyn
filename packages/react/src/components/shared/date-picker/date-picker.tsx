@@ -3,7 +3,7 @@ import { SingleDatePicker } from "./components/single-date-picker";
 import { RangeDatePicker } from "./components/range-date-picker";
 import { InputDatePicker } from "./components/input-date-picker";
 import { Field } from "@/components/ui/field";
-import { FieldLabel } from "../label/field-label";
+import { FieldLabel } from "@/components/shared/label/field-label";
 import { cn } from "@vorlyn/utils";
 
 export const DatePicker = (props: DatePickerProps) => {

@@ -1,5 +1,5 @@
 import type { ReactElement, ReactNode } from "react";
-import type { ButtonProps } from "../button";
+import type { ButtonProps } from "@/components/shared/button";
 
 export interface DialogProps {
   trigger: ReactElement;

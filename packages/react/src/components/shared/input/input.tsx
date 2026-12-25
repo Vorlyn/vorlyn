@@ -3,7 +3,7 @@ import { useId } from "react";
 import type { InputProps } from "./input.types";
 import { cn } from "@vorlyn/utils";
 import { CircleAlert } from "lucide-react";
-import { FieldLabel } from "../label/field-label";
+import { FieldLabel } from "@/components/shared/label/field-label";
 import { Field, FieldDescription, FieldError } from "@/components/ui/field";
 import { RenderIcon } from "@/components/shared/icon";
 

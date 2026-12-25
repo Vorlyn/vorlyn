@@ -1,6 +1,6 @@
 import { cn } from "@vorlyn/utils";
-import { Popover } from "../../popover";
-import { Button } from "../../button";
+import { Popover } from "@/components/shared/popover";
+import { Button } from "@/components/shared/button";
 import { format } from "date-fns";
 import { CalendarIcon } from "lucide-react";
 import { Calendar } from "@/components/ui/calendar";

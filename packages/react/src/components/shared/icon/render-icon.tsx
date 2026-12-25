@@ -1,6 +1,6 @@
 import { cloneElement, Fragment, isValidElement } from "react";
 import { cn } from "@vorlyn/utils";
-import { Image } from "../image";
+import { Image } from "@/components/shared/image";
 import type { RenderIconProps } from "./render-icon.types";
 
 export const RenderIcon = ({

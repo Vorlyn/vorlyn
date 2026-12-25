@@ -6,7 +6,7 @@ import {
 } from "@/components/ui/field";
 import type { DefaultCheckboxProps } from "../checkbox.types";
 import { Checkbox } from "@/components/ui/checkbox";
-import { FieldLabel } from "../../label/field-label";
+import { FieldLabel } from "@/components/shared/label/field-label";
 import { useId } from "react";
 import { cn } from "@vorlyn/utils";
 

@@ -1,5 +1,5 @@
 import { RenderIcon } from "@/components/shared/icon";
-import { Button as DefaultButton } from "../../ui/button";
+import { Button as DefaultButton } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import type { ButtonProps } from "./button.types";
 import { cn } from "@vorlyn/utils";

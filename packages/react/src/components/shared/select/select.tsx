@@ -10,7 +10,7 @@ import {
 import type React from "react";
 import { useId } from "react";
 import { Field, FieldError } from "@/components/ui/field";
-import { FieldLabel } from "../label/field-label";
+import { FieldLabel } from "@/components/shared/label/field-label";
 import { ChevronDown, X } from "lucide-react";
 import { cn } from "@vorlyn/utils";
 import { Spinner } from "@/components/ui/spinner";

@@ -4,7 +4,7 @@ import { cn } from "@vorlyn/utils";
 import { Multiple } from "./components/multiple";
 import { Grouped } from "./components/grouped";
 import { Default } from "./components/default";
-import { FieldLabel } from "../label/field-label";
+import { FieldLabel } from "@/components/shared/label/field-label";
 import { Popover } from "./components/popover";
 
 export const Combobox = (props: ComboboxProps) => {

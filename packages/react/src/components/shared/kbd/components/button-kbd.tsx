@@ -1,5 +1,5 @@
 import { cn } from "@vorlyn/utils";
-import { Button } from "../../button";
+import { Button } from "@/components/shared/button";
 import type { ButtonModeProps } from "../kbd.types";
 import { Kbd, KbdGroup } from "@/components/ui/kbd";
 

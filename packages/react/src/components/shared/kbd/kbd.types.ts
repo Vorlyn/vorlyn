@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactElement, ReactNode } from "react";
-import type { Button } from "../button";
-import type { InputGroup } from "../input-group";
-import type { Tooltip } from "../tooltip";
+import type { Button } from "@/components/shared/button";
+import type { InputGroup } from "@/components/shared/input-group";
+import type { Tooltip } from "@/components/shared/tooltip";
 
 type ComboPart =
   | { type: "text"; content: ReactNode }

@@ -11,7 +11,7 @@ import {
 } from "react-hook-form";
 import { Field, FieldDescription, FieldError } from "@/components/ui/field";
 import { cn } from "@vorlyn/utils";
-import { FieldLabel } from "../label/field-label";
+import { FieldLabel } from "@/components/shared/label/field-label";
 import { useFormActions } from "@/lib/form-actions-context";
 import { useEffect } from "react";
 

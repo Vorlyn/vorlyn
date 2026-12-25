@@ -1,6 +1,6 @@
 import { Field, FieldDescription, FieldError } from "@/components/ui/field";
 import { useId } from "react";
-import { FieldLabel } from "../label/field-label";
+import { FieldLabel } from "@/components/shared/label/field-label";
 import { InputGroup as DefaultInputGroup } from "@/components/ui/input-group";
 import { InputField } from "./components/input-field";
 import { TextareaField } from "./components/textarea-field";

@@ -1,5 +1,5 @@
 import type { InputKbdProps } from "../kbd.types";
-import { InputGroup } from "../../input-group";
+import { InputGroup } from "@/components/shared/input-group";
 import { Kbd } from "@/components/ui/kbd";
 import { cn } from "@vorlyn/utils";
 
