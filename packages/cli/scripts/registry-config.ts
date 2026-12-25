@@ -597,7 +597,12 @@ export const registryConfig: RegistryConfigItem[] = [
   {
     name: "carousel",
     type: "registry:ui",
-    dependencies: ["embla-carousel-react", "@vorlyn/utils", "lucide-react"],
+    dependencies: [
+      "embla-carousel-react",
+      "@vorlyn/utils",
+      "lucide-react",
+      "embla-carousel-autoplay@^8.6.0",
+    ],
     registryDependencies: ["button"],
     files: [
       {
@@ -631,7 +636,7 @@ export const registryConfig: RegistryConfigItem[] = [
     name: "command-palette",
     type: "registry:ui",
     dependencies: ["cmdk", "@vorlyn/utils", "lucide-react"],
-    registryDependencies: ["dialog", "icon"],
+    registryDependencies: ["dialog", "icon", "input-group"],
     files: [
       {
         sourcePath: "../../react/src/components/ui/command.tsx",
@@ -668,7 +673,13 @@ export const registryConfig: RegistryConfigItem[] = [
       "lucide-react",
       "date-fns",
     ],
-    registryDependencies: ["field", "label"],
+    registryDependencies: [
+      "field",
+      "label",
+      "button",
+      "popover",
+      "input-group",
+    ],
     files: [
       {
         sourcePath: "../../react/src/components/ui/calendar.tsx",
@@ -801,7 +812,7 @@ export const registryConfig: RegistryConfigItem[] = [
     name: "input-group",
     type: "registry:ui",
     dependencies: ["class-variance-authority", "@vorlyn/utils"],
-    registryDependencies: ["field", "label"],
+    registryDependencies: ["field", "label", "button", "input", "textarea"],
     files: [
       {
         sourcePath: "../../react/src/components/ui/input-group.tsx",
@@ -838,7 +849,7 @@ export const registryConfig: RegistryConfigItem[] = [
     name: "kbd",
     type: "registry:ui",
     dependencies: ["@vorlyn/utils"],
-    registryDependencies: ["button", "input-group", "tooltip"],
+    registryDependencies: ["button", "input-group", "tooltip", "button-group"],
     files: [
       {
         sourcePath: "../../react/src/components/ui/kbd.tsx",
@@ -1023,7 +1034,7 @@ export const registryConfig: RegistryConfigItem[] = [
   {
     name: "chart",
     type: "registry:ui",
-    dependencies: ["recharts", "@vorlyn/utils", "embla-carousel-autoplay"],
+    dependencies: ["recharts", "@vorlyn/utils"],
     registryDependencies: [],
     files: [
       {
@@ -1187,6 +1198,7 @@ export const registryConfig: RegistryConfigItem[] = [
       "label",
       "icon",
       "textarea",
+      "lib",
     ],
     files: [
       {
@@ -1247,6 +1259,8 @@ export const registryConfig: RegistryConfigItem[] = [
       "pagination",
       "icon",
       "skeleton",
+      "input",
+      "checkbox",
     ],
     files: [
       {
@@ -1332,7 +1346,7 @@ export const registryConfig: RegistryConfigItem[] = [
       "class-variance-authority",
       "@vorlyn/utils",
     ],
-    registryDependencies: [],
+    registryDependencies: ["field", "label"],
     files: [
       {
         sourcePath: "../../react/src/components/ui/toggle-group.tsx",
