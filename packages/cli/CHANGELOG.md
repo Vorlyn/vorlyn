@@ -1,5 +1,16 @@
 # vorlyn
 
+## 0.10.8
+
+### Patch Changes
+
+- 63e0e72: `vorlyn init` is now safe to run again. If `vorlyn.json` already exists, it shows the current settings, changes them only if you ask, keeps other fields in the file, and warns before a new `baseDir` or `alias` leaves installed components behind. Cancelling any of its questions no longer writes `vorlyn.json`.
+- 8fdff38: Components now import other components through the `@/` alias instead of relative paths. If you set a custom alias in `vorlyn.json`, these imports now use it too.
+- 73fffe0: Fix two `vorlyn init` prompts. Enter `.` to install into the project root; the prompt used to say to leave the folder blank, which saved `src`. `init` also no longer offers the theme again when your CSS already imports `vorlyn-theme.css`.
+- 3277ca6: `vorlyn init` no longer warns that the import alias is missing when your `tsconfig.json` contains comments or trailing commas, as in new Vite projects.
+- 433d09b: Accept an import alias with or without a trailing slash. `~` and `~/` in `vorlyn.json` or `vorlyn init` now give the same result, instead of `~` producing broken imports such as `~components/ui/button`.
+- 2de7739: Fix components that did not work when added on their own. `carousel`, `combobox`, `command-palette`, `date-picker`, `input-group`, `kbd`, `table` and `toggle-group` now install every component and package they import.
+
 ## 0.10.7
 
 ### Patch Changes
