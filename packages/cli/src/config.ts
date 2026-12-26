@@ -34,6 +34,12 @@ export function findProjectRoot(cwd: string): string {
   return findConfigDir(cwd) ?? cwd;
 }
 
+// Imports are rewritten by replacing "@/", so the alias must end with one slash.
+export function normalizeAlias(alias: string): string {
+  const trimmed = alias.trim();
+  return trimmed === "" ? trimmed : trimmed.replace(/\/*$/, "/");
+}
+
 export function loadConfig(cwd: string): VorlynConfig {
   const configPath = join(cwd, CONFIG_FILENAME);
   if (!existsSync(configPath)) {
@@ -41,7 +47,8 @@ export function loadConfig(cwd: string): VorlynConfig {
   }
   const raw = readFileSync(configPath, "utf-8");
   const parsed = JSON.parse(raw) as Partial<VorlynConfig>;
-  return { ...DEFAULT_CONFIG, ...parsed };
+  const config = { ...DEFAULT_CONFIG, ...parsed };
+  return { ...config, alias: normalizeAlias(config.alias) };
 }
 
 export function saveConfig(cwd: string, config: VorlynConfig): void {
