@@ -1,6 +1,7 @@
 import prompts from "prompts";
 import {
   saveConfig,
+  normalizeAlias,
   DEFAULT_CONFIG,
   type VorlynConfig,
   detectAliasConfigured,
@@ -78,7 +79,7 @@ export async function initCommand(cwd: string = process.cwd()): Promise<void> {
 
   const config: VorlynConfig = {
     baseDir: response.baseDir as string,
-    alias: response.alias as string,
+    alias: normalizeAlias(response.alias as string),
   };
 
   saveConfig(projectRoot, config);
