@@ -11,6 +11,16 @@ const CSS_CANDIDATES = [
   "styles/globals.css",
 ];
 
+function stripComments(css: string): string {
+  return css.replace(/\/\*[\s\S]*?\*\//g, "");
+}
+
+function importsVorlynTheme(css: string): boolean {
+  return /@import\s+(?:url\(\s*)?["']?[^"'\s)]*vorlyn-theme\.css/.test(
+    stripComments(css),
+  );
+}
+
 export function detectTheme(projectRoot: string): ThemeStatus {
   let foundFile = false;
   for (const candidate of CSS_CANDIDATES) {
@@ -19,7 +29,12 @@ export function detectTheme(projectRoot: string): ThemeStatus {
     foundFile = true;
     try {
       const css = readFileSync(fullPath, "utf-8");
-      if (/--(primary|muted|background)\s*:/.test(css)) return "present";
+      if (
+        importsVorlynTheme(css) ||
+        /--(primary|muted|background)\s*:/.test(css)
+      ) {
+        return "present";
+      }
     } catch {
       return "unknown";
     }
@@ -28,14 +43,16 @@ export function detectTheme(projectRoot: string): ThemeStatus {
 }
 
 export function hasOrientationVariants(projectRoot: string): boolean {
-  const css = CSS_CANDIDATES.map((candidate) => join(projectRoot, candidate))
-    .filter((fullPath) => existsSync(fullPath))
-    .map((fullPath) => readFileSync(fullPath, "utf-8"))
-    .join("\n")
-    .replace(/\/\*[\s\S]*?\*\//g, "");
+  const css = stripComments(
+    CSS_CANDIDATES.map((candidate) => join(projectRoot, candidate))
+      .filter((fullPath) => existsSync(fullPath))
+      .map((fullPath) => readFileSync(fullPath, "utf-8"))
+      .join("\n"),
+  );
 
   if (
-    /@import\s+["'][^"']*(shadcn\/tailwind|vorlyn-theme)\.css["']/.test(css)
+    importsVorlynTheme(css) ||
+    /@import\s+["'][^"']*shadcn\/tailwind\.css["']/.test(css)
   ) {
     return true;
   }
