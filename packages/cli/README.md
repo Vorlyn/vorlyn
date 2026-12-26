@@ -60,6 +60,8 @@ The command prompts for:
 
 The configuration is saved to a `vorlyn.json` file in your project root.
 
+You can run `vorlyn init` again at any time. If `vorlyn.json` already exists, Vorlyn shows the current settings and only changes the file if you ask it to. Other fields in the file are kept. Changing `baseDir` or `alias` does not move or update components you already installed, so Vorlyn warns you and asks before saving.
+
 Example:
 
 ```json
