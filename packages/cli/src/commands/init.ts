@@ -1,5 +1,8 @@
+import { join } from "path";
 import prompts from "prompts";
 import {
+  configExists,
+  loadConfig,
   saveConfig,
   normalizeAlias,
   DEFAULT_CONFIG,
@@ -12,10 +15,25 @@ import {
   detectTheme,
   warnIfOrientationVariantsMissing,
 } from "../utils/theme.js";
+import { findInstalledFiles } from "../registry/installed-files.js";
 import { installComponent } from "../registry/installer.js";
 import { resolveComponents } from "../registry/resolver.js";
 
-async function offerTheme(projectRoot: string): Promise<void> {
+async function confirm(
+  message: string,
+  initial: boolean,
+): Promise<boolean | undefined> {
+  const { value } = (await prompts({
+    type: "confirm",
+    name: "value",
+    message,
+    initial,
+  })) as { value?: boolean };
+  return value;
+}
+
+// Every prompt returns undefined when it is cancelled with Ctrl+C.
+async function askTheme(projectRoot: string): Promise<boolean | undefined> {
   const status = detectTheme(projectRoot);
 
   if (status === "present") {
@@ -23,25 +41,105 @@ async function offerTheme(projectRoot: string): Promise<void> {
       "\nTheme variables already found in your CSS, skipping the Vorlyn theme.",
     );
     warnIfOrientationVariantsMissing(projectRoot);
-    return;
+    return false;
   }
 
-  const { addTheme } = (await prompts({
-    type: "confirm",
-    name: "addTheme",
-    message:
-      status === "unknown"
-        ? "Could not find your main CSS file. Add the Vorlyn theme (vorlyn-theme.css) anyway?"
-        : "Add the Vorlyn theme (vorlyn-theme.css)?",
-    initial: status === "missing",
-  })) as { addTheme?: boolean };
+  const addTheme = await confirm(
+    status === "unknown"
+      ? "Could not find your main CSS file. Add the Vorlyn theme (vorlyn-theme.css) anyway?"
+      : "Add the Vorlyn theme (vorlyn-theme.css)?",
+    status === "missing",
+  );
 
-  if (!addTheme) {
+  if (addTheme === false) {
     console.log("You can add it later with `vorlyn add theme`.");
-    return;
   }
+  return addTheme;
+}
 
-  await installComponent(resolveComponents(["theme"]), projectRoot);
+async function askSettings(
+  defaults: VorlynConfig,
+): Promise<VorlynConfig | undefined> {
+  const response = (await prompts([
+    {
+      type: "text",
+      name: "baseDir",
+      message:
+        "Which folder should components be installed in? (Leave blank to use the project root.)",
+      initial: defaults.baseDir,
+    },
+    {
+      type: "text",
+      name: "alias",
+      message: "What import alias would you like to use?",
+      initial: defaults.alias,
+    },
+  ])) as Partial<VorlynConfig>;
+
+  if (response.baseDir === undefined || response.alias === undefined) {
+    return undefined;
+  }
+  return {
+    baseDir: response.baseDir,
+    alias: normalizeAlias(response.alias),
+  };
+}
+
+async function confirmChange(
+  projectRoot: string,
+  current: VorlynConfig,
+  next: VorlynConfig,
+): Promise<boolean | undefined> {
+  const baseDirChanged =
+    join(projectRoot, current.baseDir, "/") !==
+    join(projectRoot, next.baseDir, "/");
+  const aliasChanged = current.alias !== next.alias;
+  if (!baseDirChanged && !aliasChanged) return true;
+
+  const installed = findInstalledFiles(projectRoot, current);
+  if (installed.length === 0) return true;
+
+  console.log(
+    `\n⚠️  This project already has ${installed.length} Vorlyn file(s) in "${current.baseDir || "."}".`,
+  );
+  if (baseDirChanged) {
+    console.log(`   baseDir: "${current.baseDir}" → "${next.baseDir}"`);
+  }
+  if (aliasChanged) {
+    console.log(`   alias: "${current.alias}" → "${next.alias}"`);
+  }
+  console.log(
+    "   Existing components are not moved or updated, and keep their old imports.\n",
+  );
+  return confirm("Save the new settings anyway?", false);
+}
+
+function warnIfAliasMissing(projectRoot: string, config: VorlynConfig): void {
+  if (detectAliasConfigured(projectRoot, config.alias)) return;
+
+  const aliasKey = config.alias.replace(/\/$/, "");
+  const targetDir = config.baseDir ? `./${config.baseDir}` : ".";
+  console.log(
+    `\n⚠️  Could not confirm "${config.alias}*" is configured for module resolution.`,
+  );
+  console.log(`   Make sure it's set up in BOTH:`);
+  console.log(`   1. tsconfig.json (for TypeScript):`);
+  console.log(`      "paths": { "${config.alias}*": ["${targetDir}/*"] }`);
+  console.log(`   2. vite.config.ts (for the bundler, if using Vite):`);
+  console.log(
+    `      resolve: { alias: { "${aliasKey}": path.resolve(__dirname, "${targetDir}") } }`,
+  );
+}
+
+function loadExistingConfig(projectRoot: string): VorlynConfig {
+  try {
+    return loadConfig(projectRoot);
+  } catch (error) {
+    const reason =
+      error instanceof Error ? error.message : "Could not read vorlyn.json.";
+    console.error(`\n❌ ${reason}`);
+    process.exit(1);
+  }
 }
 
 export async function initCommand(cwd: string = process.cwd()): Promise<void> {
@@ -56,52 +154,58 @@ export async function initCommand(cwd: string = process.cwd()): Promise<void> {
   if (projectRoot !== cwd) {
     console.log(`Using project root: ${projectRoot}\n`);
   }
-  const response = await prompts([
-    {
-      type: "text",
-      name: "baseDir",
-      message:
-        "Which folder should components be installed in? (Leave blank to use the project root.)",
-      initial: DEFAULT_CONFIG.baseDir,
-    },
-    {
-      type: "text",
-      name: "alias",
-      message: "What import alias would you like to use?",
-      initial: DEFAULT_CONFIG.alias,
-    },
-  ]);
 
-  if (response.baseDir === undefined || response.alias === undefined) {
+  const exists = configExists(projectRoot);
+  let config = exists ? loadExistingConfig(projectRoot) : DEFAULT_CONFIG;
+  let shouldSave: boolean | undefined = true;
+
+  if (exists) {
+    console.log("vorlyn.json already exists:");
+    console.log(`  baseDir: "${config.baseDir}"`);
+    console.log(`  alias: "${config.alias}"\n`);
+    shouldSave = await confirm("Change these settings?", false);
+  }
+
+  if (shouldSave) {
+    const answers = await askSettings(config);
+    if (answers === undefined) {
+      console.log("\nInit cancelled.");
+      return;
+    }
+    if (exists) {
+      shouldSave = await confirmChange(projectRoot, config, answers);
+      if (shouldSave === false) {
+        console.log("\nNothing changed in vorlyn.json.");
+        return;
+      }
+    }
+    config = answers;
+  }
+
+  if (shouldSave === undefined) {
     console.log("\nInit cancelled.");
     return;
   }
 
-  const config: VorlynConfig = {
-    baseDir: response.baseDir as string,
-    alias: normalizeAlias(response.alias as string),
-  };
+  warnIfAliasMissing(projectRoot, config);
 
-  saveConfig(projectRoot, config);
-  const isConfigured = detectAliasConfigured(projectRoot, config.alias);
-  if (!isConfigured) {
-    const aliasKey = config.alias.replace(/\/$/, "");
-    const targetDir = config.baseDir ? `./${config.baseDir}` : ".";
-    console.log(
-      `\n⚠️  Could not confirm "${config.alias}*" is configured for module resolution.`,
-    );
-    console.log(`   Make sure it's set up in BOTH:`);
-    console.log(`   1. tsconfig.json (for TypeScript):`);
-    console.log(`      "paths": { "${config.alias}*": ["${targetDir}/*"] }`);
-    console.log(`   2. vite.config.ts (for the bundler, if using Vite):`);
-    console.log(
-      `      resolve: { alias: { "${aliasKey}": path.resolve(__dirname, "${targetDir}") } }`,
-    );
+  // Ask before saving, so cancelling this prompt writes nothing either.
+  const addTheme = await askTheme(projectRoot);
+  if (addTheme === undefined) {
+    console.log("\nInit cancelled.");
+    return;
   }
 
-  await offerTheme(projectRoot);
+  if (shouldSave) saveConfig(projectRoot, config);
+  if (addTheme) {
+    await installComponent(resolveComponents(["theme"]), projectRoot);
+  }
 
   warnIfTailwindUnsupported(projectRoot);
 
-  console.log(`\n✅ vorlyn.json created.`);
+  if (!shouldSave) {
+    console.log("\nNothing changed in vorlyn.json.");
+  } else {
+    console.log(`\n✅ vorlyn.json ${exists ? "updated" : "created"}.`);
+  }
 }

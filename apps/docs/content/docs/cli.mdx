@@ -46,18 +46,24 @@ It asks two questions:
 | Which folder should components be installed in? | `src` | `baseDir` |
 | What import alias would you like to use? | `@/` | `alias` |
 
-Leave the folder blank to install into the project root.
+Enter `.` as the folder to install into the project root. Pressing Enter keeps the default.
 
-After saving `vorlyn.json`, `init` does the following:
+`init` also does the following:
 
 - **Checks the alias.** It looks for the alias in `tsconfig.json` (and the files it references) or `jsconfig.json`. For Vite projects it also checks `vite.config.ts` or `vite.config.js`. If it cannot confirm the alias, it prints a warning with the lines to add. It does not edit these files.
-- **Offers the theme.** It looks for theme variables in `src/index.css`, `src/App.css`, `src/app/globals.css`, `app/globals.css` and `styles/globals.css`:
+- **Offers the theme.** It looks for theme variables, or an import of `vorlyn-theme.css`, in `src/index.css`, `src/App.css`, `src/app/globals.css`, `app/globals.css` and `styles/globals.css`:
   - If it finds them, it skips the theme step.
   - If it finds a CSS file without them, it asks whether to add the theme. The default is yes.
   - If it finds none of these files, it still asks, but the default is no.
 - **Checks Tailwind CSS.** If Tailwind CSS is missing from your `package.json`, or its version is below 4, it prints a warning. `add` runs the same check.
 
 To add the theme later, run `npx vorlyn add theme`. See [Installation](/docs/installation#add-the-theme) for how to import it.
+
+### Running init again
+
+If `vorlyn.json` already exists, `init` shows the current `baseDir` and `alias` and asks whether to change them. The default is no, which leaves the file as it is and still runs the checks above. If you answer yes, the prompts start from your current values, and other fields in the file are kept.
+
+Changing `baseDir` or `alias` does not move or update components you already installed, and they keep their old imports. If `init` finds any, it prints a warning and asks before saving. The default is no.
 
 ## add
 

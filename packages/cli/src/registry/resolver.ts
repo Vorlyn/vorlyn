@@ -1,4 +1,4 @@
-import { readFileSync, existsSync } from "fs";
+import { readFileSync, readdirSync, existsSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
 
@@ -35,6 +35,12 @@ function loadComponent(name: string): RegistryComponent {
     );
   }
   return JSON.parse(readFileSync(filePath, "utf-8")) as RegistryComponent;
+}
+
+export function getAllRegistryFiles(): RegistryFile[] {
+  return readdirSync(REGISTRY_DIR)
+    .filter((filename) => filename.endsWith(".json"))
+    .flatMap((filename) => loadComponent(filename.slice(0, -5)).files);
 }
 
 function resolveDependencyTree(
