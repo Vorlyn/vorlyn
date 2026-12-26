@@ -40,20 +40,36 @@ export function normalizeAlias(alias: string): string {
   return trimmed === "" ? trimmed : trimmed.replace(/\/*$/, "/");
 }
 
-export function loadConfig(cwd: string): VorlynConfig {
+function readConfigFile(cwd: string): Partial<VorlynConfig> | null {
   const configPath = join(cwd, CONFIG_FILENAME);
-  if (!existsSync(configPath)) {
-    return DEFAULT_CONFIG;
+  if (!existsSync(configPath)) return null;
+
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(readFileSync(configPath, "utf-8"));
+  } catch {
+    throw new Error(`${CONFIG_FILENAME} is not valid JSON. Fix or delete it.`);
   }
-  const raw = readFileSync(configPath, "utf-8");
-  const parsed = JSON.parse(raw) as Partial<VorlynConfig>;
-  const config = { ...DEFAULT_CONFIG, ...parsed };
+  if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+    throw new Error(`${CONFIG_FILENAME} must contain a JSON object.`);
+  }
+  return parsed;
+}
+
+export function configExists(cwd: string): boolean {
+  return existsSync(join(cwd, CONFIG_FILENAME));
+}
+
+export function loadConfig(cwd: string): VorlynConfig {
+  const config = { ...DEFAULT_CONFIG, ...readConfigFile(cwd) };
   return { ...config, alias: normalizeAlias(config.alias) };
 }
 
 export function saveConfig(cwd: string, config: VorlynConfig): void {
   const configPath = join(cwd, CONFIG_FILENAME);
-  writeFileSync(configPath, JSON.stringify(config, null, 2) + "\n");
+  // Keep fields this version does not know about.
+  const merged = { ...readConfigFile(cwd), ...config };
+  writeFileSync(configPath, JSON.stringify(merged, null, 2) + "\n");
 }
 
 export function detectAliasConfigured(cwd: string, alias: string): boolean {

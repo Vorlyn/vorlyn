@@ -61,7 +61,7 @@ function getInstallCommand(
   }
 }
 
-function rewriteAlias(content: string, alias: string): string {
+export function rewriteAlias(content: string, alias: string): string {
   if (alias === "@/") return content;
   return content.replaceAll('"@/', `"${alias}`).replaceAll("'@/", `'${alias}`);
 }
