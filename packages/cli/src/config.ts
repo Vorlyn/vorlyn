@@ -35,6 +35,11 @@ export function findProjectRoot(cwd: string): string {
   return findConfigDir(cwd) ?? cwd;
 }
 
+export function normalizeBaseDir(baseDir: string): string {
+  const trimmed = baseDir.trim();
+  return /^\.?\/*$/.test(trimmed) ? "" : trimmed;
+}
+
 export function normalizeAlias(alias: string): string {
   const trimmed = alias.trim();
   return trimmed === "" ? trimmed : trimmed.replace(/\/*$/, "/");
@@ -67,7 +72,6 @@ export function loadConfig(cwd: string): VorlynConfig {
 
 export function saveConfig(cwd: string, config: VorlynConfig): void {
   const configPath = join(cwd, CONFIG_FILENAME);
-  // Keep fields this version does not know about.
   const merged = { ...readConfigFile(cwd), ...config };
   writeFileSync(configPath, JSON.stringify(merged, null, 2) + "\n");
 }

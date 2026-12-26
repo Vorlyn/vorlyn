@@ -5,6 +5,7 @@ import {
   loadConfig,
   saveConfig,
   normalizeAlias,
+  normalizeBaseDir,
   DEFAULT_CONFIG,
   type VorlynConfig,
   detectAliasConfigured,
@@ -65,7 +66,7 @@ async function askSettings(
       type: "text",
       name: "baseDir",
       message:
-        "Which folder should components be installed in? (Leave blank to use the project root.)",
+        'Which folder should components be installed in? (Enter "." to use the project root.)',
       initial: defaults.baseDir,
     },
     {
@@ -80,7 +81,7 @@ async function askSettings(
     return undefined;
   }
   return {
-    baseDir: response.baseDir,
+    baseDir: normalizeBaseDir(response.baseDir),
     alias: normalizeAlias(response.alias),
   };
 }
