@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from "fs";
 import { join, dirname } from "path";
+import { parseJsonc } from "./utils/jsonc.js";
 
 export interface VorlynConfig {
   baseDir: string;
@@ -34,7 +35,6 @@ export function findProjectRoot(cwd: string): string {
   return findConfigDir(cwd) ?? cwd;
 }
 
-// Imports are rewritten by replacing "@/", so the alias must end with one slash.
 export function normalizeAlias(alias: string): string {
   const trimmed = alias.trim();
   return trimmed === "" ? trimmed : trimmed.replace(/\/*$/, "/");
@@ -70,7 +70,7 @@ export function detectAliasConfigured(cwd: string, alias: string): boolean {
 
     try {
       const raw = readFileSync(filePath, "utf-8");
-      const parsed = JSON.parse(raw) as TsConfigLike;
+      const parsed = parseJsonc(raw) as TsConfigLike;
       const paths = parsed.compilerOptions?.paths ?? {};
 
       if (Object.keys(paths).some((key) => key === aliasKey)) {
