@@ -15,6 +15,7 @@ import { findPackageJsonDir } from "../utils/package-json.js";
 import {
   detectTheme,
   warnIfOrientationVariantsMissing,
+  warnThemeNotImported,
 } from "../utils/theme.js";
 import { findInstalledFiles } from "../registry/installed-files.js";
 import { installComponent } from "../registry/installer.js";
@@ -40,7 +41,7 @@ async function askTheme(
 ): Promise<boolean | undefined> {
   const status = detectTheme(projectRoot, baseDir);
 
-  if (status === "present") {
+  if (status.kind === "present") {
     console.log(
       "\nTheme variables already found in your CSS, skipping the Vorlyn theme.",
     );
@@ -48,11 +49,17 @@ async function askTheme(
     return false;
   }
 
+  // Importing the theme also adds the orientation variants.
+  if (status.kind === "not-imported") {
+    warnThemeNotImported(projectRoot, status.themePath, status.cssFile);
+    return false;
+  }
+
   const addTheme = await confirm(
-    status === "unknown"
+    status.kind === "unknown"
       ? "Could not find your main CSS file. Add the Vorlyn theme (vorlyn-theme.css) anyway?"
       : "Add the Vorlyn theme (vorlyn-theme.css)?",
-    status === "missing",
+    status.kind === "missing",
   );
 
   if (addTheme === false) {

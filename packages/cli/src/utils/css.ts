@@ -7,7 +7,6 @@ export interface CssFile {
   css: string;
 }
 
-// Used when no file imports Tailwind CSS.
 const FALLBACK_FILES = [
   "src/index.css",
   "src/App.css",
@@ -74,7 +73,7 @@ function listCssFiles(startDir: string): string[] {
   return files;
 }
 
-function importsTailwind(css: string): boolean {
+export function importsTailwind(css: string): boolean {
   return /@import\s+(["'])tailwindcss(?:\/[^"']*)?\1/.test(css);
 }
 

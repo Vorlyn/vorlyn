@@ -1,6 +1,15 @@
-import { findMainCssFiles } from "./css.js";
+import { existsSync } from "fs";
+import { dirname, join, relative } from "path";
+import { findMainCssFiles, importsTailwind, type CssFile } from "./css.js";
 
-export type ThemeStatus = "present" | "missing" | "unknown";
+export type ThemeStatus =
+  | { kind: "present" }
+  | { kind: "missing" }
+  | { kind: "not-imported"; themePath: string; cssFile: CssFile }
+  | { kind: "unknown" };
+
+// Installed in baseDir by the `theme` registry item.
+const THEME_FILENAME = "vorlyn-theme.css";
 
 function importsVorlynTheme(css: string): boolean {
   return /@import\s+(?:url\(\s*)?["']?[^"'\s)]*vorlyn-theme\.css/.test(css);
@@ -8,13 +17,48 @@ function importsVorlynTheme(css: string): boolean {
 
 export function detectTheme(projectRoot: string, baseDir: string): ThemeStatus {
   const cssFiles = findMainCssFiles(projectRoot, baseDir);
-  if (cssFiles.length === 0) return "unknown";
+  if (cssFiles.length === 0) return { kind: "unknown" };
 
-  const hasTheme = cssFiles.some(
-    ({ css }) =>
-      importsVorlynTheme(css) || /--(primary|muted|background)\s*:/.test(css),
+  if (cssFiles.some(({ css }) => importsVorlynTheme(css))) {
+    return { kind: "present" };
+  }
+
+  // --background alone is not enough here: a new Next.js project defines it.
+  const themePath = join(projectRoot, baseDir, THEME_FILENAME);
+  if (
+    existsSync(themePath) &&
+    !cssFiles.some(({ css }) => /--primary\s*:/.test(css))
+  ) {
+    return { kind: "not-imported", themePath, cssFile: cssFiles[0] };
+  }
+
+  return cssFiles.some(({ css }) =>
+    /--(primary|muted)\s*:/.test(css),
+  )
+    ? { kind: "present" }
+    : { kind: "missing" };
+}
+
+function relativePath(from: string, to: string): string {
+  return relative(from, to).replaceAll("\\", "/");
+}
+
+export function warnThemeNotImported(
+  projectRoot: string,
+  themePath: string,
+  cssFile: CssFile,
+): void {
+  const fromCss = relativePath(dirname(cssFile.path), themePath);
+  const specifier = fromCss.startsWith("../") ? fromCss : `./${fromCss}`;
+  const position = importsTailwind(cssFile.css)
+    ? 'right after @import "tailwindcss"'
+    : "at the top, with any other imports";
+
+  console.log(
+    `\n⚠️  Found ${relativePath(projectRoot, themePath)}, but your CSS does not import it, so components will have no colours.\n` +
+      `   Add this line to ${relativePath(projectRoot, cssFile.path)}, ${position}:\n` +
+      `   @import "${specifier}";`,
   );
-  return hasTheme ? "present" : "missing";
 }
 
 export function hasOrientationVariants(
