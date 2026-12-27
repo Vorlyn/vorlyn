@@ -19,13 +19,20 @@ interface ResolvedRegistry {
 
 type PackageManager = "pnpm" | "yarn" | "npm" | "bun";
 
+// Bun before 1.2 wrote a binary bun.lockb instead of bun.lock.
+function hasBunLockfile(dir: string): boolean {
+  return (
+    existsSync(join(dir, "bun.lock")) || existsSync(join(dir, "bun.lockb"))
+  );
+}
+
 function findLockfileDir(startDir: string): string {
   let dir = startDir;
   while (true) {
     if (
       existsSync(join(dir, "pnpm-lock.yaml")) ||
       existsSync(join(dir, "yarn.lock")) ||
-      existsSync(join(dir, "bun.lock"))
+      hasBunLockfile(dir)
     ) {
       return dir;
     }
@@ -39,7 +46,7 @@ function detectPackageManager(cwd: string): PackageManager {
   const dir = findLockfileDir(cwd);
   if (existsSync(join(dir, "pnpm-lock.yaml"))) return "pnpm";
   if (existsSync(join(dir, "yarn.lock"))) return "yarn";
-  if (existsSync(join(dir, "bun.lock"))) return "bun";
+  if (hasBunLockfile(dir)) return "bun";
   return "npm";
 }
 
