@@ -1,54 +1,73 @@
-import { existsSync, readFileSync } from "fs";
-import { join } from "path";
+import { existsSync } from "fs";
+import { dirname, join, relative } from "path";
+import { findMainCssFiles, importsTailwind, type CssFile } from "./css.js";
 
-export type ThemeStatus = "present" | "missing" | "unknown";
+export type ThemeStatus =
+  | { kind: "present" }
+  | { kind: "missing" }
+  | { kind: "not-imported"; themePath: string; cssFile: CssFile }
+  | { kind: "unknown" };
 
-const CSS_CANDIDATES = [
-  "src/index.css",
-  "src/App.css",
-  "src/app/globals.css",
-  "app/globals.css",
-  "styles/globals.css",
-];
-
-function stripComments(css: string): string {
-  return css.replace(/\/\*[\s\S]*?\*\//g, "");
-}
+// Installed in baseDir by the `theme` registry item.
+const THEME_FILENAME = "vorlyn-theme.css";
 
 function importsVorlynTheme(css: string): boolean {
-  return /@import\s+(?:url\(\s*)?["']?[^"'\s)]*vorlyn-theme\.css/.test(
-    stripComments(css),
-  );
+  return /@import\s+(?:url\(\s*)?["']?[^"'\s)]*vorlyn-theme\.css/.test(css);
 }
 
-export function detectTheme(projectRoot: string): ThemeStatus {
-  let foundFile = false;
-  for (const candidate of CSS_CANDIDATES) {
-    const fullPath = join(projectRoot, candidate);
-    if (!existsSync(fullPath)) continue;
-    foundFile = true;
-    try {
-      const css = readFileSync(fullPath, "utf-8");
-      if (
-        importsVorlynTheme(css) ||
-        /--(primary|muted|background)\s*:/.test(css)
-      ) {
-        return "present";
-      }
-    } catch {
-      return "unknown";
-    }
+export function detectTheme(projectRoot: string, baseDir: string): ThemeStatus {
+  const cssFiles = findMainCssFiles(projectRoot, baseDir);
+  if (cssFiles.length === 0) return { kind: "unknown" };
+
+  if (cssFiles.some(({ css }) => importsVorlynTheme(css))) {
+    return { kind: "present" };
   }
-  return foundFile ? "missing" : "unknown";
+
+  // --background alone is not enough here: a new Next.js project defines it.
+  const themePath = join(projectRoot, baseDir, THEME_FILENAME);
+  if (
+    existsSync(themePath) &&
+    !cssFiles.some(({ css }) => /--primary\s*:/.test(css))
+  ) {
+    return { kind: "not-imported", themePath, cssFile: cssFiles[0] };
+  }
+
+  return cssFiles.some(({ css }) =>
+    /--(primary|muted)\s*:/.test(css),
+  )
+    ? { kind: "present" }
+    : { kind: "missing" };
 }
 
-export function hasOrientationVariants(projectRoot: string): boolean {
-  const css = stripComments(
-    CSS_CANDIDATES.map((candidate) => join(projectRoot, candidate))
-      .filter((fullPath) => existsSync(fullPath))
-      .map((fullPath) => readFileSync(fullPath, "utf-8"))
-      .join("\n"),
+function relativePath(from: string, to: string): string {
+  return relative(from, to).replaceAll("\\", "/");
+}
+
+export function warnThemeNotImported(
+  projectRoot: string,
+  themePath: string,
+  cssFile: CssFile,
+): void {
+  const fromCss = relativePath(dirname(cssFile.path), themePath);
+  const specifier = fromCss.startsWith("../") ? fromCss : `./${fromCss}`;
+  const position = importsTailwind(cssFile.css)
+    ? 'right after @import "tailwindcss"'
+    : "at the top, with any other imports";
+
+  console.log(
+    `\n⚠️  Found ${relativePath(projectRoot, themePath)}, but your CSS does not import it, so components will have no colours.\n` +
+      `   Add this line to ${relativePath(projectRoot, cssFile.path)}, ${position}:\n` +
+      `   @import "${specifier}";`,
   );
+}
+
+export function hasOrientationVariants(
+  projectRoot: string,
+  baseDir: string,
+): boolean {
+  const css = findMainCssFiles(projectRoot, baseDir)
+    .map((file) => file.css)
+    .join("\n");
 
   if (
     importsVorlynTheme(css) ||
@@ -63,8 +82,11 @@ export function hasOrientationVariants(projectRoot: string): boolean {
   );
 }
 
-export function warnIfOrientationVariantsMissing(projectRoot: string): void {
-  if (hasOrientationVariants(projectRoot)) return;
+export function warnIfOrientationVariantsMissing(
+  projectRoot: string,
+  baseDir: string,
+): void {
+  if (hasOrientationVariants(projectRoot, baseDir)) return;
 
   console.log(
     "\n⚠️  Could not find the data-horizontal and data-vertical variants in your CSS.\n" +

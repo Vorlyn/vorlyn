@@ -15,6 +15,7 @@ import { findPackageJsonDir } from "../utils/package-json.js";
 import {
   detectTheme,
   warnIfOrientationVariantsMissing,
+  warnThemeNotImported,
 } from "../utils/theme.js";
 import { findInstalledFiles } from "../registry/installed-files.js";
 import { installComponent } from "../registry/installer.js";
@@ -34,22 +35,31 @@ async function confirm(
 }
 
 // Every prompt returns undefined when it is cancelled with Ctrl+C.
-async function askTheme(projectRoot: string): Promise<boolean | undefined> {
-  const status = detectTheme(projectRoot);
+async function askTheme(
+  projectRoot: string,
+  baseDir: string,
+): Promise<boolean | undefined> {
+  const status = detectTheme(projectRoot, baseDir);
 
-  if (status === "present") {
+  if (status.kind === "present") {
     console.log(
       "\nTheme variables already found in your CSS, skipping the Vorlyn theme.",
     );
-    warnIfOrientationVariantsMissing(projectRoot);
+    warnIfOrientationVariantsMissing(projectRoot, baseDir);
+    return false;
+  }
+
+  // Importing the theme also adds the orientation variants.
+  if (status.kind === "not-imported") {
+    warnThemeNotImported(projectRoot, status.themePath, status.cssFile);
     return false;
   }
 
   const addTheme = await confirm(
-    status === "unknown"
+    status.kind === "unknown"
       ? "Could not find your main CSS file. Add the Vorlyn theme (vorlyn-theme.css) anyway?"
       : "Add the Vorlyn theme (vorlyn-theme.css)?",
-    status === "missing",
+    status.kind === "missing",
   );
 
   if (addTheme === false) {
@@ -191,7 +201,7 @@ export async function initCommand(cwd: string = process.cwd()): Promise<void> {
   warnIfAliasMissing(projectRoot, config);
 
   // Ask before saving, so cancelling this prompt writes nothing either.
-  const addTheme = await askTheme(projectRoot);
+  const addTheme = await askTheme(projectRoot, config.baseDir);
   if (addTheme === undefined) {
     console.log("\nInit cancelled.");
     return;

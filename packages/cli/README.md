@@ -154,7 +154,7 @@ Vorlyn does not edit your CSS. After installing the theme, add this line to your
 @import "./vorlyn-theme.css";
 ```
 
-If you already use shadcn/ui and have its theme variables, you do not need this item. `vorlyn init` looks for existing theme variables in `src/index.css`, `src/App.css`, `src/app/globals.css`, `app/globals.css` and `styles/globals.css`, and skips the theme step when it finds them.
+If you already use shadcn/ui and have its theme variables, you do not need this item. `vorlyn init` looks for existing theme variables in your main CSS file (the one that imports Tailwind CSS), and skips the theme step when it finds them. If `vorlyn-theme.css` is installed but not imported, it tells you which line to add and where.
 
 There is one exception. Components such as `tabs`, `slider` and `separator` also need the `data-horizontal` and `data-vertical` variants. If your CSS does not import `shadcn/tailwind.css`, which defines them, add these two lines to your main CSS file:
 
