@@ -51,10 +51,11 @@ Enter `.` as the folder to install into the project root. Pressing Enter keeps t
 `init` also does the following:
 
 - **Checks the alias.** It looks for the alias in `tsconfig.json` (and the files it references) or `jsconfig.json`. For Vite projects it also checks `vite.config.ts` or `vite.config.js`. If it cannot confirm the alias, it prints a warning with the lines to add. It does not edit these files.
-- **Offers the theme.** It looks for theme variables, or an import of `vorlyn-theme.css`, in `src/index.css`, `src/App.css`, `src/app/globals.css`, `app/globals.css` and `styles/globals.css`:
+- **Offers the theme.** It finds your main CSS file, which is the one that imports Tailwind CSS, and looks there for theme variables or an import of `vorlyn-theme.css`. It checks `baseDir` first, then the rest of the project. If no file imports Tailwind CSS, it checks `src/index.css`, `src/App.css`, `src/app/globals.css`, `app/globals.css` and `styles/globals.css`:
   - If it finds them, it skips the theme step.
+  - If `vorlyn-theme.css` is installed but not imported, it prints the import line and the file to add it to.
   - If it finds a CSS file without them, it asks whether to add the theme. The default is yes.
-  - If it finds none of these files, it still asks, but the default is no.
+  - If it finds no CSS file, it still asks, but the default is no.
 - **Checks Tailwind CSS.** If Tailwind CSS is missing from your `package.json`, or its version is below 4, it prints a warning. `add` runs the same check.
 
 To add the theme later, run `npx vorlyn add theme`. See [Installation](/docs/installation#add-the-theme) for how to import it.
