@@ -102,7 +102,7 @@ After writing files, `add` checks which npm packages the items need:
 
 - Packages already in your `package.json` are skipped.
 - For the rest, it asks once before installing them. The default is yes.
-- It picks the package manager from the nearest lockfile: `pnpm-lock.yaml`, `yarn.lock` or `bun.lock`. Otherwise it uses npm.
+- It picks the package manager from the nearest lockfile: `pnpm-lock.yaml`, `yarn.lock`, `bun.lock` or `bun.lockb`. Otherwise it uses npm.
 - In a pnpm workspace root, it installs with `pnpm add -w`.
 
 If you skip the install, or a package fails to install, `add` prints the exact command to run yourself. A failure is often caused by something already in your project, such as a peer dependency conflict (`ERESOLVE`). The CLI never adds flags such as `--legacy-peer-deps` on its own.
