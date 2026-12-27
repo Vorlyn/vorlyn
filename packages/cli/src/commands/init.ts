@@ -34,14 +34,17 @@ async function confirm(
 }
 
 // Every prompt returns undefined when it is cancelled with Ctrl+C.
-async function askTheme(projectRoot: string): Promise<boolean | undefined> {
-  const status = detectTheme(projectRoot);
+async function askTheme(
+  projectRoot: string,
+  baseDir: string,
+): Promise<boolean | undefined> {
+  const status = detectTheme(projectRoot, baseDir);
 
   if (status === "present") {
     console.log(
       "\nTheme variables already found in your CSS, skipping the Vorlyn theme.",
     );
-    warnIfOrientationVariantsMissing(projectRoot);
+    warnIfOrientationVariantsMissing(projectRoot, baseDir);
     return false;
   }
 
@@ -191,7 +194,7 @@ export async function initCommand(cwd: string = process.cwd()): Promise<void> {
   warnIfAliasMissing(projectRoot, config);
 
   // Ask before saving, so cancelling this prompt writes nothing either.
-  const addTheme = await askTheme(projectRoot);
+  const addTheme = await askTheme(projectRoot, config.baseDir);
   if (addTheme === undefined) {
     console.log("\nInit cancelled.");
     return;
