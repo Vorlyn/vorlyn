@@ -1,6 +1,7 @@
 interface RegistryConfigItem {
   name: string;
   type: string;
+  // Names only. generate-registry adds the ranges from packages/react.
   dependencies: string[];
   registryDependencies: string[];
   message?: string;
@@ -601,7 +602,7 @@ export const registryConfig: RegistryConfigItem[] = [
       "embla-carousel-react",
       "@vorlyn/utils",
       "lucide-react",
-      "embla-carousel-autoplay@^8.6.0",
+      "embla-carousel-autoplay",
     ],
     registryDependencies: ["button"],
     files: [
@@ -668,7 +669,7 @@ export const registryConfig: RegistryConfigItem[] = [
     name: "date-picker",
     type: "registry:ui",
     dependencies: [
-      "react-day-picker@9.13.1",
+      "react-day-picker",
       "@vorlyn/utils",
       "lucide-react",
       "date-fns",
@@ -1249,7 +1250,7 @@ export const registryConfig: RegistryConfigItem[] = [
     name: "table",
     type: "registry:ui",
     dependencies: [
-      "@tanstack/react-table@8.21.3",
+      "@tanstack/react-table",
       "@vorlyn/utils",
       "lucide-react",
     ],
@@ -1477,7 +1478,7 @@ export const registryConfig: RegistryConfigItem[] = [
   {
     name: "axios-instance",
     type: "registry:config",
-    dependencies: ["axios@^1.20.0", "@vorlyn/utils"],
+    dependencies: ["axios", "@vorlyn/utils"],
     registryDependencies: [],
     files: [
       {
@@ -1503,7 +1504,7 @@ export const registryConfig: RegistryConfigItem[] = [
   {
     name: "api-client",
     type: "registry:config",
-    dependencies: ["axios@^1.20.0"],
+    dependencies: ["axios"],
     registryDependencies: ["axios-instance"],
     files: [
       {
@@ -1519,7 +1520,7 @@ export const registryConfig: RegistryConfigItem[] = [
   {
     name: "react-query",
     type: "registry:hook",
-    dependencies: ["@tanstack/react-query@^5.102.0", "axios@^1.20.0"],
+    dependencies: ["@tanstack/react-query", "axios"],
     registryDependencies: ["api-client"],
     files: [
       {
@@ -1545,7 +1546,7 @@ export const registryConfig: RegistryConfigItem[] = [
   {
     name: "theme",
     type: "registry:theme",
-    dependencies: ["tw-animate-css@^1.4.0"],
+    dependencies: ["tw-animate-css"],
     registryDependencies: [],
     message:
       'Import the theme in your main CSS, right after @import "tailwindcss": @import "./vorlyn-theme.css"; (adjust the path if your CSS is not next to it).',
