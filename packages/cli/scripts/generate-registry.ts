@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
+import { getDependencyRange } from "./dependency-ranges";
 import { registryConfig } from "./registry-config";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -23,7 +24,9 @@ for (const component of registryConfig) {
   const output = {
     name: component.name,
     type: component.type,
-    dependencies: component.dependencies,
+    dependencies: component.dependencies.map(
+      (name) => `${name}@${getDependencyRange(name)}`,
+    ),
     registryDependencies: component.registryDependencies,
     message: component.message,
     files,

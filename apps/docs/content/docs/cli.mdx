@@ -102,6 +102,7 @@ After writing files, `add` checks which npm packages the items need:
 
 - Packages already in your `package.json` are skipped.
 - For the rest, it asks once before installing them. The default is yes.
+- It installs the version ranges that Vorlyn is developed and tested with, not always the latest version.
 - It picks the package manager from the nearest lockfile: `pnpm-lock.yaml`, `yarn.lock`, `bun.lock` or `bun.lockb`. Otherwise it uses npm.
 - In a pnpm workspace root, it installs with `pnpm add -w`.
 

@@ -3,6 +3,7 @@ import { dirname, join, posix } from "path";
 import { fileURLToPath } from "url";
 import { preProcessFile } from "typescript";
 import { getPackageName } from "../src/utils/package-json.js";
+import { getDependencyRange } from "./dependency-ranges";
 import { registryConfig } from "./registry-config";
 
 type RegistryItem = (typeof registryConfig)[number];
@@ -36,6 +37,19 @@ function toPackageName(specifier: string): string {
     .join("/");
 }
 
+function checkDependency(dependency: string): string | null {
+  const name = getPackageName(dependency);
+  let range: string;
+  try {
+    range = getDependencyRange(name);
+  } catch (error) {
+    return error instanceof Error ? error.message : String(error);
+  }
+  return dependency === name
+    ? null
+    : `remove the version from "${dependency}": packages/react uses "${range}", and generate-registry adds it`;
+}
+
 function checkItem(item: RegistryItem): string[] {
   const problems: string[] = [];
   const closure = Array.from(getClosure(item));
@@ -50,6 +64,11 @@ function checkItem(item: RegistryItem): string[] {
     if (!itemsByName.has(name)) {
       problems.push(`registry dependency "${name}" does not exist`);
     }
+  }
+
+  for (const dependency of item.dependencies) {
+    const problem = checkDependency(dependency);
+    if (problem !== null) problems.push(problem);
   }
 
   for (const { sourcePath, targetPath } of item.files) {
