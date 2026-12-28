@@ -169,12 +169,14 @@ export async function installComponent(
   printFileGroup("Overwritten", overwritten);
   printFileGroup("Created", created);
 
-  const installed = new Set(Object.keys(readDependencies(projectRoot)));
+  const installed = new Map(Object.entries(readDependencies(projectRoot)));
   const alreadyInstalled: string[] = [];
   const missingDependencies: string[] = [];
   for (const dep of registry.dependencies) {
-    if (installed.has(getPackageName(dep))) {
-      alreadyInstalled.push(dep);
+    const name = getPackageName(dep);
+    const installedRange = installed.get(name);
+    if (installedRange !== undefined) {
+      alreadyInstalled.push(`${name}@${installedRange}`);
     } else {
       missingDependencies.push(dep);
     }
