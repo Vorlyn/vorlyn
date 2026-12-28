@@ -1,5 +1,19 @@
 # vorlyn
 
+## 0.10.8
+
+### Patch Changes
+
+- 6bf469c: `vorlyn init` now finds your main CSS file by looking for the Tailwind CSS import, instead of checking a fixed list of paths. When `vorlyn-theme.css` is installed but not imported, it shows the import line to add and the file to add it to, instead of offering the theme again.
+- 63e0e72: `vorlyn init` is now safe to run again. If `vorlyn.json` already exists, it shows the current settings, changes them only if you ask, keeps other fields in the file, and warns before a new `baseDir` or `alias` leaves installed components behind. Cancelling any of its questions no longer writes `vorlyn.json`.
+- 8fdff38: Components now import other components through the `@/` alias instead of relative paths. If you set a custom alias in `vorlyn.json`, these imports now use it too.
+- 73fffe0: Fix two `vorlyn init` prompts. Enter `.` to install into the project root; the prompt used to say to leave the folder blank, which saved `src`. `init` also no longer offers the theme again when your CSS already imports `vorlyn-theme.css`.
+- 261f7b2: Projects with bun's older binary lockfile, `bun.lockb`, now install dependencies with bun instead of npm.
+- 3277ca6: `vorlyn init` no longer warns that the import alias is missing when your `tsconfig.json` contains comments or trailing commas, as in new Vite projects.
+- 8771a2d: `vorlyn add` and `vorlyn init` now install the npm package versions that Vorlyn is developed and tested with. Most packages used to be installed at their latest version, so `lucide-react`, for example, could be a newer major version than the components were built for. Packages you already have are still skipped, and are now listed with the version from your `package.json`.
+- 433d09b: Accept an import alias with or without a trailing slash. `~` and `~/` in `vorlyn.json` or `vorlyn init` now give the same result, instead of `~` producing broken imports such as `~components/ui/button`.
+- 2de7739: Fix components that did not work when added on their own. `carousel`, `combobox`, `command-palette`, `date-picker`, `input-group`, `kbd`, `table` and `toggle-group` now install every component and package they import.
+
 ## 0.10.7
 
 ### Patch Changes
