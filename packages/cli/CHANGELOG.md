@@ -1,5 +1,12 @@
 # vorlyn
 
+## 0.10.9
+
+### Patch Changes
+
+- 19ff3c0: Give the previous and next buttons in the `pagination` component an accessible name when `withLabel` is not set. Screen readers now announce them as "Previous page" and "Next page".
+- b02d04f: Fix four issues in the `button` component. `type={undefined}` no longer turns the button into a submit button. Disabled links and buttons with `focusableWhenDisabled` now look disabled. `endSlot={0}` is now wrapped in its span, so `endSlotClassName` applies. `className` now accepts only a string, so TypeScript reports the function form, which was ignored before.
+
 ## 0.10.8
 
 ### Patch Changes
