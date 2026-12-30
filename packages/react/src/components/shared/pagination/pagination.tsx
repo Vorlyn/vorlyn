@@ -107,7 +107,9 @@ export const Pagination = <T,>(props: PaginationProps<T>) => {
           <PaginationContent>
             <PaginationItem>
               <Button
-                {...(withLabel && { label: "Previous" })}
+                {...(withLabel
+                  ? { label: "Previous" }
+                  : { ariaLabel: "Previous page" })}
                 leftIcon={<ChevronLeft />}
                 onClick={() => onPageChange(safePage - 1)}
                 disabled={safePage === 1}
@@ -144,7 +146,9 @@ export const Pagination = <T,>(props: PaginationProps<T>) => {
             })}
             <PaginationItem>
               <Button
-                {...(withLabel && { label: "Next" })}
+                {...(withLabel
+                  ? { label: "Next" }
+                  : { ariaLabel: "Next page" })}
                 rightIcon={<ChevronRight />}
                 onClick={() => onPageChange(safePage + 1)}
                 disabled={safePage === totalPages}
