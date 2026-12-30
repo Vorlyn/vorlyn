@@ -43,6 +43,7 @@ export const Button = ({
       focusableWhenDisabled={isLoading}
       className={cn(
         "aria-busy:pointer-events-none aria-busy:opacity-50",
+        "data-disabled:opacity-50 not-[button]:data-disabled:pointer-events-none",
         className,
       )}
       aria-busy={isLoading}
