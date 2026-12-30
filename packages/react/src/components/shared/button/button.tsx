@@ -23,10 +23,12 @@ export const Button = ({
   endSlotClassName,
   disabled,
   className,
+  type,
   ...rest
 }: ButtonProps) => {
   const isDisabled = Boolean(disabled) || Boolean(isLoading);
   const isLabel = label != null && label !== "";
+  const hasEndSlot = endSlot != null && endSlot !== false && endSlot !== "";
   const iconSize = iconSizes[size ?? "default"];
   const imageIconClassName = cn("max-w-none shrink-0 object-contain", iconSize);
   const leftIconText =
@@ -42,11 +44,12 @@ export const Button = ({
       focusableWhenDisabled={isLoading}
       className={cn(
         "aria-busy:pointer-events-none aria-busy:opacity-50",
+        "data-disabled:opacity-50 not-[button]:data-disabled:pointer-events-none",
         className,
       )}
       aria-busy={isLoading}
       aria-label={ariaLabel}
-      type={rest.type ?? "button"}
+      type={type ?? "button"}
       {...rest}
     >
       {!isLoading && leftIcon && (
@@ -73,7 +76,7 @@ export const Button = ({
         />
       )}
       {rightIconText && <span className="sr-only">{rightIconText}</span>}
-      {endSlot && <span className={endSlotClassName}>{endSlot}</span>}
+      {hasEndSlot && <span className={endSlotClassName}>{endSlot}</span>}
     </DefaultButton>
   );
 };
