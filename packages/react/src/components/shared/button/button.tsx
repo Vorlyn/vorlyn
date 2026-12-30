@@ -28,6 +28,7 @@ export const Button = ({
 }: ButtonProps) => {
   const isDisabled = Boolean(disabled) || Boolean(isLoading);
   const isLabel = label != null && label !== "";
+  const hasEndSlot = endSlot != null && endSlot !== false && endSlot !== "";
   const iconSize = iconSizes[size ?? "default"];
   const imageIconClassName = cn("max-w-none shrink-0 object-contain", iconSize);
   const leftIconText =
@@ -75,7 +76,7 @@ export const Button = ({
         />
       )}
       {rightIconText && <span className="sr-only">{rightIconText}</span>}
-      {endSlot && <span className={endSlotClassName}>{endSlot}</span>}
+      {hasEndSlot && <span className={endSlotClassName}>{endSlot}</span>}
     </DefaultButton>
   );
 };
