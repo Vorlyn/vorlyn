@@ -1,7 +1,11 @@
 import type { ButtonProps as DefaultButtonProps } from "@base-ui/react";
 import type { ReactNode, Ref } from "react";
 
-export interface ButtonProps extends Omit<DefaultButtonProps, "children"> {
+export interface ButtonProps extends Omit<
+  DefaultButtonProps,
+  "children" | "className"
+> {
+  className?: string;
   label?: ReactNode;
   leftIcon?: string | ReactNode;
   rightIcon?: string | ReactNode;
