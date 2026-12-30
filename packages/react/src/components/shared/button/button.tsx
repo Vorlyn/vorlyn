@@ -23,6 +23,7 @@ export const Button = ({
   endSlotClassName,
   disabled,
   className,
+  type,
   ...rest
 }: ButtonProps) => {
   const isDisabled = Boolean(disabled) || Boolean(isLoading);
@@ -46,7 +47,7 @@ export const Button = ({
       )}
       aria-busy={isLoading}
       aria-label={ariaLabel}
-      type={rest.type ?? "button"}
+      type={type ?? "button"}
       {...rest}
     >
       {!isLoading && leftIcon && (
