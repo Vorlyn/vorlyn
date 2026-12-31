@@ -454,6 +454,15 @@ export const registryConfig: RegistryConfigItem[] = [
         targetPath: "components/shared/input/input.types.ts",
       },
       {
+        sourcePath:
+          "../../react/src/components/shared/input/input.constants.ts",
+        targetPath: "components/shared/input/input.constants.ts",
+      },
+      {
+        sourcePath: "../../react/src/components/shared/input/input.utils.ts",
+        targetPath: "components/shared/input/input.utils.ts",
+      },
+      {
         sourcePath: "../../react/src/components/shared/input/index.ts",
         targetPath: "components/shared/input/index.ts",
       },
