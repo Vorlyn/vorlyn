@@ -6,6 +6,8 @@ import { CircleAlert } from "lucide-react";
 import { FieldLabel } from "@/components/shared/label/field-label";
 import { Field, FieldDescription, FieldError } from "@/components/ui/field";
 import { RenderIcon } from "@/components/shared/icon";
+import { ICON_CLASS_NAME, IMAGE_ICON_CLASS_NAME } from "./input.constants";
+import { focusInput } from "./input.utils";
 
 export const Input = ({
   id,
@@ -24,6 +26,9 @@ export const Input = ({
   error,
   required,
   ref,
+  disabled,
+  "aria-describedby": ariaDescribedBy,
+  "aria-invalid": ariaInvalid,
   ...rest
 }: InputProps) => {
   const generatedId = useId();
@@ -31,10 +36,12 @@ export const Input = ({
   const errorId = error ? `${inputId}-error` : undefined;
   const descriptionId = description ? `${inputId}-description` : undefined;
   const describedBy =
-  [rest["aria-describedby"], descriptionId, errorId].filter(Boolean).join(" ") ||
-  undefined;
+    [ariaDescribedBy, descriptionId, errorId].filter(Boolean).join(" ") ||
+    undefined;
+  const invalid = ariaInvalid ?? !!error;
+  const isInvalid = invalid !== false && invalid !== "false";
   return (
-    <Field>
+    <Field data-invalid={isInvalid} data-disabled={!!disabled}>
       {label && (
         <FieldLabel
           htmlFor={inputId}
@@ -46,12 +53,15 @@ export const Input = ({
       <div className="relative">
         {leftIcon && (
           <span
-            className={cn(
-              "absolute left-3 top-1/2 -translate-y-1/2 z-10 shrink-0",
-              leftIconClassName,
-            )}
+            className={cn(ICON_CLASS_NAME, "start-3", leftIconClassName)}
+            onClick={focusInput}
           >
-            <RenderIcon src={leftIcon} alt={label} />
+            <RenderIcon
+              src={leftIcon}
+              className={
+                typeof leftIcon === "string" ? IMAGE_ICON_CLASS_NAME : undefined
+              }
+            />
           </span>
         )}
         <DefaultInput
@@ -60,20 +70,29 @@ export const Input = ({
           value={value}
           onChange={onChange}
           onClick={onClick}
-          aria-invalid={!!error}
+          disabled={disabled}
+          aria-invalid={invalid}
           aria-describedby={describedBy}
           aria-required={required}
-          className={cn(leftIcon && "pl-9", rightIcon && "pr-9", className)}
+          className={cn(
+            "dark:scheme-dark",
+            leftIcon && "ps-9",
+            rightIcon && "pe-9",
+            className,
+          )}
           {...rest}
         />
         {rightIcon && (
           <span
-            className={cn(
-              "absolute right-3 top-1/2 -translate-y-1/2 z-10 shrink-0",
-              rightIconClassName,
-            )}
+            className={cn(ICON_CLASS_NAME, "end-3", rightIconClassName)}
+            onClick={focusInput}
           >
-            <RenderIcon src={rightIcon} alt={label} />
+            <RenderIcon
+              src={rightIcon}
+              className={
+                typeof rightIcon === "string" ? IMAGE_ICON_CLASS_NAME : undefined
+              }
+            />
           </span>
         )}
       </div>
