@@ -1,12 +1,16 @@
-import { useState } from "react";
-import { Tabs as TabsPrimitive } from "@base-ui/react/tabs";
-import { TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useState, type ComponentProps } from "react";
+import {
+  Tabs as DefaultTabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/components/ui/tabs";
 import { RenderIcon } from "@/components/shared/icon";
 import { cn } from "@vorlyn/utils";
 import type { TabsProps } from "./tabs.types";
 
 type ValueChangeHandler = NonNullable<
-  TabsPrimitive.Root.Props["onValueChange"]
+  ComponentProps<typeof DefaultTabs>["onValueChange"]
 >;
 
 const IMAGE_ICON_CLASS_NAME = "size-4 max-w-none shrink-0 object-contain";
@@ -39,16 +43,12 @@ const TabsView = ({
   };
 
   return (
-    <TabsPrimitive.Root
-      data-slot="tabs"
+    <DefaultTabs
       value={value}
       onValueChange={handleValueChange}
       defaultValue={defaultValue}
       orientation={orientation}
-      className={cn(
-        "group/tabs flex min-w-0 gap-2 data-horizontal:flex-col",
-        className,
-      )}
+      className={cn("min-w-0", className)}
     >
       <div
         className={cn(
@@ -91,7 +91,7 @@ const TabsView = ({
       >
         {children}
       </TabsContent>
-    </TabsPrimitive.Root>
+    </DefaultTabs>
   );
 };
 
