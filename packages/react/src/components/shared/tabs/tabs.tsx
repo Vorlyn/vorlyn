@@ -1,14 +1,17 @@
-import {
-  Tabs as DefaultTabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "@/components/ui/tabs";
+import { useState } from "react";
+import { Tabs as TabsPrimitive } from "@base-ui/react/tabs";
+import { TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { RenderIcon } from "@/components/shared/icon";
 import { cn } from "@vorlyn/utils";
 import type { TabsProps } from "./tabs.types";
 
-export const Tabs = ({
+type ValueChangeHandler = NonNullable<
+  TabsPrimitive.Root.Props["onValueChange"]
+>;
+
+const IMAGE_ICON_CLASS_NAME = "size-4 max-w-none shrink-0 object-contain";
+
+const TabsView = ({
   options,
   children,
   defaultValue,
@@ -21,19 +24,37 @@ export const Tabs = ({
   variant = "default",
   orientation = "horizontal",
 }: TabsProps) => {
-  if (!options?.length) return null;
+  const isVertical = orientation === "vertical";
+  const [internalValue, setInternalValue] = useState<string | undefined>(
+    () => defaultValue ?? options.find((option) => !option.disabled)?.value,
+  );
+
+  const handleValueChange = (
+    nextValue: string | null,
+    eventDetails: Parameters<ValueChangeHandler>[1],
+  ) => {
+    const notify: ValueChangeHandler | undefined = onValueChange;
+    notify?.(nextValue, eventDetails);
+    if (!eventDetails.isCanceled) setInternalValue(nextValue ?? undefined);
+  };
 
   return (
-    <DefaultTabs
+    <TabsPrimitive.Root
+      data-slot="tabs"
       value={value}
-      onValueChange={onValueChange}
+      onValueChange={handleValueChange}
       defaultValue={defaultValue}
       orientation={orientation}
-      className={cn("min-w-0", className)}
+      className={cn(
+        "group/tabs flex min-w-0 gap-2 data-horizontal:flex-col",
+        className,
+      )}
     >
       <div
         className={cn(
-          "w-full overflow-x-auto overflow-y-hidden overscroll-x-contain",
+          "overflow-x-auto overflow-y-hidden overscroll-x-contain",
+          isVertical ? "w-auto max-w-full shrink-0" : "w-full",
+          variant === "line" && !isVertical && "pb-px",
           lisWrapperClassName,
         )}
       >
@@ -51,15 +72,30 @@ export const Tabs = ({
               disabled={option.disabled}
               className="shrink-0 flex-none"
             >
-              <RenderIcon src={option.icon} alt={option.label} />
+              <RenderIcon
+                src={option.icon}
+                className={
+                  typeof option.icon === "string"
+                    ? IMAGE_ICON_CLASS_NAME
+                    : undefined
+                }
+              />
               {option.label}
             </TabsTrigger>
           ))}
         </TabsList>
       </div>
-      <TabsContent value={value} className={contentClassName}>
+      <TabsContent
+        value={value ?? internalValue}
+        className={contentClassName}
+      >
         {children}
       </TabsContent>
-    </DefaultTabs>
+    </TabsPrimitive.Root>
   );
+};
+
+export const Tabs = (props: TabsProps) => {
+  if (!props.options?.length) return null;
+  return <TabsView {...props} />;
 };
