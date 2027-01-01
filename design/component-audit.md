@@ -5,8 +5,8 @@ Bugs found per component, and where each one gets fixed. The 0.11 plan is in [0.
 | Component | Audited | Patch PR | 0.11 items | Docs notes |
 | --- | --- | --- | --- | --- |
 | input | 2026-12-31 (0.10.9) | #101 | I8, I11 | – |
-| badge | 2026-12-31 (0.10.9) | `fix/badge-audit` | B4 | B6 |
-| tabs | 2026-12-31 (0.10.9) | – | T7, T8 | T9 |
+| badge | 2026-12-31 (0.10.9) | #103 | B4 | B6 |
+| tabs | 2026-12-31 (0.10.9) | `fix/tabs-audit` | T7, T8 | T9 |
 | alert | 2026-12-31 (0.10.9) | – | A5, A6 | – |
 | alert-dialog | 2026-12-31 (0.10.9) | – | D5 | D6, D7 |
 
