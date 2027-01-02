@@ -1,5 +1,16 @@
 # vorlyn
 
+## 0.10.10
+
+### Patch Changes
+
+- 6166e75: Fix eight issues in the `input` component. `aria-describedby` is now added to the description and the error instead of replacing them, and `aria-invalid={undefined}` no longer hides the error state. Image icons no longer repeat the label for screen readers. Icons without their own size are now 16px instead of 24px, so they no longer touch the text. Clicking an icon focuses the input; buttons and links inside an icon keep working. The label is dimmed when the input is disabled. When there is an error, the label, the icons and the typed text turn red, as they already do inside `FormProvider`. The date and time icons are now visible in dark mode.
+  
+  Icons and spacing now follow the text direction, so they are on the correct side in RTL. If you override the position or padding in RTL layouts, use `start-*`, `end-*`, `ps-*` and `pe-*` instead of `left-*`, `right-*`, `pl-*` and `pr-*`. The old classes still work in left-to-right layouts, but in RTL they can put an icon on the wrong side. `px-*` in `className` no longer removes the space for the icon.
+- b23fc89: Fix five issues in the `alert` component. Image icons and icons wrapped in another element now sit beside the title at 16px, like SVG icons, instead of above it at 24px. Image icons no longer repeat the title for screen readers. A wide `action` no longer covers the text: it sits beside the text when there is room and moves below it in narrow alerts. An alert with only a title and a button is a few pixels taller because of this. `icon={0}` no longer prints a "0", and `action={0}` is shown in the action position instead of as loose text. `lucide-react` is no longer installed with `alert`, which never used it.
+- 5771570: Fix six issues in the `tabs` component. Uncontrolled tabs now show their panel, both with `defaultValue` and with neither `value` nor `defaultValue`; before, the content stayed hidden. Vertical tabs now work with the up and down arrow keys and are announced as vertical, and the tab list no longer squeezes the content beside it. Image icons no longer repeat the label for screen readers, and they are now 16px, the same as SVG icons. The active underline of `variant="line"` is no longer partly cut off; horizontal `line` tabs are 1px taller because of this.
+- 6d1d136: Fix three issues in the `badge` component. Image icons no longer repeat the label for screen readers, so a link badge is read as "Docs" instead of "Docs Docs". Image icons are now 12px, the same as SVG icons, so they are no longer cut off. A badge whose `label` is missing at runtime now renders nothing instead of crashing the page.
+
 ## 0.10.9
 
 ### Patch Changes
