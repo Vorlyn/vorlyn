@@ -229,7 +229,6 @@ export const registryConfig: RegistryConfigItem[] = [
       "@base-ui/react",
       "@vorlyn/utils",
       "class-variance-authority",
-      "lucide-react",
     ],
     registryDependencies: ["icon"],
     files: [
