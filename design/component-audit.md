@@ -6,8 +6,8 @@ Bugs found per component, and where each one gets fixed. The 0.11 plan is in [0.
 | --- | --- | --- | --- | --- |
 | input | 2026-12-31 (0.10.9) | #101 | I8, I11 | – |
 | badge | 2026-12-31 (0.10.9) | #103 | B4 | B6 |
-| tabs | 2026-12-31 (0.10.9) | `fix/tabs-audit` | T7, T8 | T9 |
-| alert | 2026-12-31 (0.10.9) | – | A5, A6 | – |
+| tabs | 2026-12-31 (0.10.9) | #104, #105 | T7, T8, T10 | T9 |
+| alert | 2026-12-31 (0.10.9) | `fix/alert-audit` | A5, A6 | – |
 | alert-dialog | 2026-12-31 (0.10.9) | – | D5 | D6, D7 |
 
 Batch 1 (the five components above) was re-checked for light/dark mode and RTL on 2026-12-31.
@@ -109,6 +109,7 @@ Checked, no problem: the loading spinner is announced as "Loading". Button hides
 | T7 | The tab list cannot be named: `Tabs` accepts no `aria-label` or other extra props. | medium | 0.11 | [reproduced] `tablist ""`. Needs a new prop. `shared/tabs/tabs.types.ts:3-20` |
 | T8 | The prop `lisWrapperClassName` is misspelled. | low | 0.11 | [from code only] Add `listWrapperClassName` and deprecate the old name. `shared/tabs/tabs.types.ts:16` |
 | T9 | In RTL the left and right arrow keys move the wrong way, unless the app is wrapped in `DirectionProvider`. `dir="rtl"` alone is not enough. | medium | DOCS | [reproduced] ArrowRight moves to the tab on the left. With `<DirectionProvider direction="rtl">` it is correct. The provider exists in `ui/direction.tsx`, but the docs do not mention it. |
+| T10 | `Tabs` has one `children` shared by every tab, so in uncontrolled mode the caller cannot show different content per tab without tracking the value, which makes it controlled. | medium | 0.11 | [from code only] Needs an API change (per-option content or a render function). `shared/tabs/tabs.tsx` (`TabsContent`) |
 
 **Fix ideas**
 
@@ -139,7 +140,7 @@ Checked, no problem: all tab text is at least 5.11:1 in light and dark, at rest 
 - A1: for string icons, pass `size-4` and add the `has-[>img]` versions of the grid classes in the wrapper. No primitive change is needed.
 - A2: see S1.
 - A3: put the action in the grid instead of positioning it absolutely, or let it wrap below on narrow alerts.
-- A4: use `text-destructive` without `/90`. This edits a primitive.
+- A4: use `text-destructive` without `/90`. This edits a primitive. Change it in `shared/alert/alert.tsx` too: the description is no longer a direct child of the alert, so the wrapper sets the colour itself.
 - A7: use the same check as `hasEndSlot` in `shared/button/button.tsx`.
 - A8: remove the dependency from the entry.
 
