@@ -245,6 +245,11 @@ export const registryConfig: RegistryConfigItem[] = [
         targetPath: "components/shared/alert/alert.type.ts",
       },
       {
+        sourcePath:
+          "../../react/src/components/shared/alert/alert.constants.ts",
+        targetPath: "components/shared/alert/alert.constants.ts",
+      },
+      {
         sourcePath: "../../react/src/components/shared/alert/index.ts",
         targetPath: "components/shared/alert/index.ts",
       },

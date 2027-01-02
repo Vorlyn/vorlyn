@@ -7,13 +7,7 @@ import {
 import type { AlertProps } from "./alert.type";
 import { RenderIcon } from "@/components/shared/icon";
 import { cn } from "@vorlyn/utils";
-
-const IMAGE_ICON_CLASS_NAME = "size-4 max-w-none shrink-0 object-contain";
-
-const ICON_LAYOUT_CLASS_NAME = cn(
-  "items-start gap-y-0 has-[>:not(:last-child)]:grid-cols-[auto_1fr] has-[>:not(:last-child)]:gap-x-2",
-  "*:not-last:row-span-2 *:not-last:translate-y-0.5 [&>:not(:last-child)_svg:not([class*='size-'])]:size-4",
-);
+import { ICON_LAYOUT_CLASS_NAME, IMAGE_ICON_CLASS_NAME } from "./alert.constants";
 
 export const Alert = ({
   icon,
