@@ -229,7 +229,6 @@ export const registryConfig: RegistryConfigItem[] = [
       "@base-ui/react",
       "@vorlyn/utils",
       "class-variance-authority",
-      "lucide-react",
     ],
     registryDependencies: ["icon"],
     files: [
@@ -244,6 +243,11 @@ export const registryConfig: RegistryConfigItem[] = [
       {
         sourcePath: "../../react/src/components/shared/alert/alert.type.ts",
         targetPath: "components/shared/alert/alert.type.ts",
+      },
+      {
+        sourcePath:
+          "../../react/src/components/shared/alert/alert.constants.ts",
+        targetPath: "components/shared/alert/alert.constants.ts",
       },
       {
         sourcePath: "../../react/src/components/shared/alert/index.ts",
